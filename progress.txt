@@ -1,0 +1,197 @@
+MTA Train Tracker — build progress
+====================================
+
+This file is the running checklist. Each step is small and self-contained so a
+Go beginner can stop, read, run, and understand before moving on. Mark steps as
+[x] when done. Notes/gotchas live under each step.
+
+Legend:  [ ] todo   [~] in progress   [x] done
+
+
+────────────────────────────────────────────────────────────────────────────
+PHASE 0 — Toolchain & repo state
+────────────────────────────────────────────────────────────────────────────
+
+[x] 0.1  Go module exists (go.mod -> module mta-train-tracker, go 1.26.2)
+[x] 0.2  main.go is a hello-world stub
+[x] 0.3  docs/gtfs-realtime-NYCT.proto present
+[ ] 0.4  Verify Go is on PATH:           `go version`
+[ ] 0.5  Install protoc compiler:         `brew install protobuf`
+[ ] 0.6  Install Go protobuf plugin:      `go install google.golang.org/protobuf/cmd/protoc-gen-go@latest`
+         Make sure $(go env GOPATH)/bin is on your PATH so `protoc` can find it.
+[ ] 0.7  Add runtime dep:                 `go get google.golang.org/protobuf`
+
+
+────────────────────────────────────────────────────────────────────────────
+PHASE 1 — Project layout
+────────────────────────────────────────────────────────────────────────────
+
+We're moving from a single main.go to a small but idiomatic layout. In Go,
+`cmd/<name>` is the convention for executables and `internal/` is code that
+can only be imported by this module (compiler-enforced).
+
+[ ] 1.1  Create dirs:
+           cmd/server/
+           internal/gtfsrt/      (generated proto code, do not edit)
+           internal/feed/        (MTA feed fetcher + cache)
+           internal/arrivals/    (domain logic + ArrivalsProvider interface)
+           internal/api/         (HTTP handlers + JSON DTOs)
+           proto/                (proto source files)
+[ ] 1.2  Move main.go -> cmd/server/main.go (keep `package main`)
+[ ] 1.3  `go run ./cmd/server` should still print "Hello, World!"
+
+
+────────────────────────────────────────────────────────────────────────────
+PHASE 2 — Protobuf code generation
+────────────────────────────────────────────────────────────────────────────
+
+The NYCT proto in docs/ extends the base GTFS-realtime proto. We need BOTH.
+
+[ ] 2.1  Download base proto into proto/gtfs-realtime.proto from
+           https://github.com/google/transit/blob/master/gtfs-realtime/proto/gtfs-realtime.proto
+[ ] 2.2  Copy docs/gtfs-realtime-NYCT.proto -> proto/gtfs-realtime-NYCT.proto
+[ ] 2.3  Add a `option go_package = "mta-train-tracker/internal/gtfsrt;gtfsrt";`
+         line to BOTH proto files (protoc-gen-go needs this).
+[ ] 2.4  Adjust the NYCT proto's `import` line so protoc can resolve it
+         relative to proto/ (likely `import "gtfs-realtime.proto";`).
+[ ] 2.5  Generate bindings:
+           protoc --go_out=. --go_opt=paths=source_relative \
+                  -I proto proto/gtfs-realtime.proto proto/gtfs-realtime-NYCT.proto
+         This writes .pb.go files into internal/gtfsrt/.
+[ ] 2.6  `go build ./...` succeeds.
+
+Gotcha: the NYCT file uses proto2 extensions. Reading them in Go uses
+`proto.GetExtension(msg, gtfsrt.E_NyctTripDescriptor)`. We probably won't need
+this for v1 since direction is also encoded in stop_id suffix (N/S).
+
+
+────────────────────────────────────────────────────────────────────────────
+PHASE 3 — Feed fetcher
+────────────────────────────────────────────────────────────────────────────
+
+MTA exposes one realtime feed per line group. URLs (no API key required since
+2023):
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs            (1234567S)
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-bdfm
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-g
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-jz
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-nqrw
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-l
+  https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-si
+
+[ ] 3.1  internal/feed/routes.go: map route_id -> feed group.
+           "1","2","3","4","5","6","7","GS" -> "" (the bare /gtfs feed)
+           "A","C","E","H","FS" -> "ace"
+           "B","D","F","M" -> "bdfm"
+           "G" -> "g"
+           "J","Z" -> "jz"
+           "N","Q","R","W" -> "nqrw"
+           "L" -> "l"
+           "SI" -> "si"
+[ ] 3.2  internal/feed/client.go: `Fetch(ctx, group) (*gtfsrt.FeedMessage, error)`
+         Uses net/http, reads body, calls proto.Unmarshal.
+[ ] 3.3  internal/feed/cache.go: small TTL cache (15s) keyed by group.
+         Use sync.RWMutex around a map; singleflight is nice-to-have later.
+[ ] 3.4  Quick smoke test in cmd/server: fetch one feed, log entity count.
+
+
+────────────────────────────────────────────────────────────────────────────
+PHASE 4 — Arrivals domain (the LED-friendly seam)
+────────────────────────────────────────────────────────────────────────────
+
+This is the package the LED firmware will reuse. Keep it free of HTTP/JSON.
+
+[ ] 4.1  internal/arrivals/types.go:
+           type Direction string  // "N" or "S"
+           type Request struct {
+               StationID string
+               Direction Direction
+               Include   []string  // route_ids
+               Exclude   []string
+               Limit     int
+           }
+           type Arrival struct {
+               Route       string
+               TripID      string
+               ArrivalTime time.Time
+               MinutesAway int
+               Track       string  // optional, from NYCT extension
+           }
+           type Provider interface {
+               GetArrivals(ctx context.Context, r Request) ([]Arrival, error)
+           }
+
+[ ] 4.2  internal/arrivals/service.go: concrete impl that takes a `feed.Fetcher`
+         interface (so we can mock it in tests).
+
+         Algorithm:
+           1. Decide which feed groups to query: union of groups touched by
+              Include (or all groups if Include empty), minus Exclude. Fetch in
+              parallel with errgroup.
+           2. For each FeedMessage, walk entities -> trip_update -> stop_time_update.
+           3. Match: stop_id == StationID + Direction (e.g. "127" + "N" = "127N").
+           4. Apply Include/Exclude filters on trip.route_id.
+           5. Skip arrivals in the past (arrival.time < now).
+           6. Sort ascending by arrival.time. Take first Limit.
+
+[ ] 4.3  internal/arrivals/service_test.go: table-driven tests with a fake
+         Fetcher that returns hand-built FeedMessages. Cover:
+           - direction filtering (wrong-direction arrival is dropped)
+           - include filter
+           - exclude filter
+           - limit
+           - past-arrival pruning
+           - sort order
+
+
+────────────────────────────────────────────────────────────────────────────
+PHASE 5 — HTTP API
+────────────────────────────────────────────────────────────────────────────
+
+[ ] 5.1  internal/api/dto.go: JSON-tagged request/response structs.
+[ ] 5.2  internal/api/handler.go: POST /arrivals
+           - decode JSON body -> arrivals.Request
+           - validate (station_id non-empty, direction in {N,S}, limit 1..50)
+           - call provider.GetArrivals
+           - encode []Arrival as JSON
+[ ] 5.3  internal/api/handler.go: GET /healthz returns 200.
+[ ] 5.4  cmd/server/main.go:
+           - wire feed.Client -> arrivals.Service -> api.Handler
+           - listen on :8080 (env PORT override)
+           - graceful shutdown on SIGINT/SIGTERM
+[ ] 5.5  Manual test:
+           curl -s localhost:8080/arrivals -d '{
+             "station_id":"127","direction":"N",
+             "included_train_lines":["1","2","3"],"limit":5
+           }' | jq .
+
+
+────────────────────────────────────────────────────────────────────────────
+PHASE 6 — Polish (optional, post-MVP)
+────────────────────────────────────────────────────────────────────────────
+
+[ ] 6.1  Read NYCT extension for `actual_track` / `scheduled_track` and
+         surface as Arrival.Track.
+[ ] 6.2  singleflight around feed fetches to deduplicate concurrent loads.
+[ ] 6.3  Structured logging (slog) + request IDs.
+[ ] 6.4  /stations endpoint that lists known parent station IDs (load static
+         GTFS stops.txt at startup).
+[ ] 6.5  Dockerfile + small README.
+[ ] 6.6  Background goroutine that pre-warms the cache every 15s so the first
+         user request is always fast.
+
+
+────────────────────────────────────────────────────────────────────────────
+Useful Go-newcomer notes
+────────────────────────────────────────────────────────────────────────────
+
+- `go run ./cmd/server` runs without building a binary on disk.
+- `go build ./...` compiles every package; great sanity check.
+- `go test ./...` runs every test.
+- `go fmt ./...` formats code (also done by `gofmt -w .`).
+- `go mod tidy` adds/removes deps from go.mod/go.sum based on imports.
+- Capitalized identifiers are exported (public). Lowercase = package-private.
+- Error handling: functions return `(value, error)`. Always check `if err != nil`.
+- Interfaces are implicit: any type with the right methods satisfies them.
+- Avoid global state; pass dependencies into constructors (NewService(...)).
