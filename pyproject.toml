@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.15"
 dependencies = [
+    "protobuf>=7.37.1",
     "python-proto-converter>=1.0.4",
+    "requests>=2.34.2",
 ]
 
 [project.scripts]
@@ -21,4 +23,11 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
 ]
+
+[tool.pyright]
+include = ["src/mta_train_tracker", "scripts", "tests"]
+ignore = ["src/mta_train_tracker/gtfs_realtime_pb2.pyi"]
+typeCheckingMode = "standard"
