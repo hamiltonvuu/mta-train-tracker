@@ -1,0 +1,2410 @@
+{
+ "stations": {
+  "ALABAMA_AV": [
+   "J24"
+  ],
+  "ALLERTON_AV": [
+   "210"
+  ],
+  "ANNADALE": [
+   "S17"
+  ],
+  "AQUEDUCT_N_CONDUIT_AV": [
+   "H02"
+  ],
+  "AQUEDUCT_RACETRACK": [
+   "H01"
+  ],
+  "ARTHUR_KILL": [
+   "S11"
+  ],
+  "ASTORIA_BLVD": [
+   "R03"
+  ],
+  "ASTORIA_DITMARS_BLVD": [
+   "R01"
+  ],
+  "ASTOR_PL": [
+   "636"
+  ],
+  "ATLANTIC_AV": [
+   "L24"
+  ],
+  "ATLANTIC_AV_BARCLAYS_CTR": [
+   "235",
+   "D24",
+   "R31"
+  ],
+  "AVENUE_H": [
+   "D32"
+  ],
+  "AVENUE_I": [
+   "F31"
+  ],
+  "AVENUE_J": [
+   "D33"
+  ],
+  "AVENUE_M": [
+   "D34"
+  ],
+  "AVENUE_N": [
+   "F33"
+  ],
+  "AVENUE_P": [
+   "F34"
+  ],
+  "AVENUE_U_D37": [
+   "D37"
+  ],
+  "AVENUE_U_F36": [
+   "F36"
+  ],
+  "AVENUE_U_N09": [
+   "N09"
+  ],
+  "AVENUE_X": [
+   "F38"
+  ],
+  "BAYCHESTER_AV": [
+   "502"
+  ],
+  "BAY_50_ST": [
+   "B23"
+  ],
+  "BAY_PKWY_B21": [
+   "B21"
+  ],
+  "BAY_PKWY_F32": [
+   "F32"
+  ],
+  "BAY_PKWY_N07": [
+   "N07"
+  ],
+  "BAY_RIDGE_95_ST": [
+   "R45"
+  ],
+  "BAY_RIDGE_AV": [
+   "R42"
+  ],
+  "BAY_TERRACE": [
+   "S20"
+  ],
+  "BEACH_105_ST": [
+   "H14"
+  ],
+  "BEACH_25_ST": [
+   "H10"
+  ],
+  "BEACH_36_ST": [
+   "H09"
+  ],
+  "BEACH_44_ST": [
+   "H08"
+  ],
+  "BEACH_60_ST": [
+   "H07"
+  ],
+  "BEACH_67_ST": [
+   "H06"
+  ],
+  "BEACH_90_ST": [
+   "H12"
+  ],
+  "BEACH_98_ST": [
+   "H13"
+  ],
+  "BEDFORD_AV": [
+   "L08"
+  ],
+  "BEDFORD_NOSTRAND_AVS": [
+   "G33"
+  ],
+  "BEDFORD_PARK_BLVD": [
+   "D03"
+  ],
+  "BEDFORD_PARK_BLVD_LEHMAN_COLLEGE": [
+   "405"
+  ],
+  "BERGEN_ST_236": [
+   "236"
+  ],
+  "BERGEN_ST_F20": [
+   "F20"
+  ],
+  "BEVERLEY_RD": [
+   "D29"
+  ],
+  "BEVERLY_RD": [
+   "245"
+  ],
+  "BLEECKER_ST": [
+   "637",
+   "D21"
+  ],
+  "BOROUGH_HALL": [
+   "232",
+   "423",
+   "R28"
+  ],
+  "BOWERY": [
+   "M19"
+  ],
+  "BOWLING_GREEN": [
+   "420"
+  ],
+  "BRIARWOOD": [
+   "F05"
+  ],
+  "BRIGHTON_BEACH": [
+   "D40"
+  ],
+  "BROADWAY_G30": [
+   "G30"
+  ],
+  "BROADWAY_JUNCTION": [
+   "A51",
+   "J27",
+   "L22"
+  ],
+  "BROADWAY_R05": [
+   "R05"
+  ],
+  "BROAD_CHANNEL": [
+   "H04"
+  ],
+  "BROAD_ST": [
+   "M23"
+  ],
+  "BRONX_PARK_EAST": [
+   "212"
+  ],
+  "BROOKLYN_BRIDGE_CITY_HALL": [
+   "640",
+   "M21"
+  ],
+  "BROOK_AV": [
+   "618"
+  ],
+  "BUHRE_AV": [
+   "602"
+  ],
+  "BURKE_AV": [
+   "209"
+  ],
+  "BURNSIDE_AV": [
+   "409"
+  ],
+  "BUSHWICK_AV_ABERDEEN_ST": [
+   "L21"
+  ],
+  "CANAL_ST_135": [
+   "135"
+  ],
+  "CANAL_ST_639": [
+   "639",
+   "M20",
+   "Q01",
+   "R23"
+  ],
+  "CANAL_ST_A34": [
+   "A34"
+  ],
+  "CANARSIE_ROCKAWAY_PKWY": [
+   "L29"
+  ],
+  "CARROLL_ST": [
+   "F21"
+  ],
+  "CASTLE_HILL_AV": [
+   "607"
+  ],
+  "CATHEDRAL_PKWY_110_ST_118": [
+   "118"
+  ],
+  "CATHEDRAL_PKWY_110_ST_A17": [
+   "A17"
+  ],
+  "CENTRAL_AV": [
+   "M10"
+  ],
+  "CHAMBERS_ST": [
+   "137"
+  ],
+  "CHAUNCEY_ST": [
+   "J28"
+  ],
+  "CHRISTOPHER_ST_STONEWALL": [
+   "133"
+  ],
+  "CHURCH_AV_244": [
+   "244"
+  ],
+  "CHURCH_AV_D28": [
+   "D28"
+  ],
+  "CHURCH_AV_F27": [
+   "F27"
+  ],
+  "CITY_HALL": [
+   "R24"
+  ],
+  "CLARK_ST": [
+   "231"
+  ],
+  "CLASSON_AV": [
+   "G34"
+  ],
+  "CLEVELAND_ST": [
+   "J22"
+  ],
+  "CLIFTON": [
+   "S28"
+  ],
+  "CLINTON_WASHINGTON_AVS_A44": [
+   "A44"
+  ],
+  "CLINTON_WASHINGTON_AVS_G35": [
+   "G35"
+  ],
+  "CONEY_ISLAND_STILLWELL_AV": [
+   "D43"
+  ],
+  "CORTELYOU_RD": [
+   "D30"
+  ],
+  "COURT_SQ": [
+   "719",
+   "F09",
+   "G22"
+  ],
+  "CRESCENT_ST": [
+   "J20"
+  ],
+  "CROWN_HTS_UTICA_AV": [
+   "250"
+  ],
+  "CYPRESS_AV": [
+   "617"
+  ],
+  "CYPRESS_HILLS": [
+   "J19"
+  ],
+  "DEKALB_AV_L16": [
+   "L16"
+  ],
+  "DEKALB_AV_R30": [
+   "R30"
+  ],
+  "DELANCEY_ST_ESSEX_ST": [
+   "F15",
+   "M18"
+  ],
+  "DITMAS_AV": [
+   "F29"
+  ],
+  "DONGAN_HILLS": [
+   "S25"
+  ],
+  "DYCKMAN_ST_109": [
+   "109"
+  ],
+  "DYCKMAN_ST_A03": [
+   "A03"
+  ],
+  "EASTCHESTER_DYRE_AV": [
+   "501"
+  ],
+  "EASTERN_PKWY_BROOKLYN_MUSEUM": [
+   "238"
+  ],
+  "EAST_105_ST": [
+   "L28"
+  ],
+  "EAST_BROADWAY": [
+   "F16"
+  ],
+  "ELDER_AV": [
+   "611"
+  ],
+  "ELMHURST_AV": [
+   "G13"
+  ],
+  "ELTINGVILLE": [
+   "S18"
+  ],
+  "EUCLID_AV": [
+   "A55"
+  ],
+  "E_143_ST_ST_MARY_S_ST": [
+   "616"
+  ],
+  "E_149_ST": [
+   "615"
+  ],
+  "E_180_ST": [
+   "213"
+  ],
+  "FAR_ROCKAWAY_MOTT_AV": [
+   "H11"
+  ],
+  "FLATBUSH_AV_BROOKLYN_COLLEGE": [
+   "247"
+  ],
+  "FLUSHING_AV_G31": [
+   "G31"
+  ],
+  "FLUSHING_AV_M12": [
+   "M12"
+  ],
+  "FLUSHING_MAIN_ST": [
+   "701"
+  ],
+  "FORDHAM_RD_407": [
+   "407"
+  ],
+  "FORDHAM_RD_D05": [
+   "D05"
+  ],
+  "FOREST_AV": [
+   "M05"
+  ],
+  "FOREST_HILLS_71_AV": [
+   "G08"
+  ],
+  "FORT_HAMILTON_PKWY_B13": [
+   "B13"
+  ],
+  "FORT_HAMILTON_PKWY_F26": [
+   "F26"
+  ],
+  "FORT_HAMILTON_PKWY_N03": [
+   "N03"
+  ],
+  "FRANKLIN_AV": [
+   "A45",
+   "S01"
+  ],
+  "FRANKLIN_AV_MEDGAR_EVERS_COLLEGE": [
+   "239",
+   "S04"
+  ],
+  "FRANKLIN_ST": [
+   "136"
+  ],
+  "FREEMAN_ST": [
+   "216"
+  ],
+  "FRESH_POND_RD": [
+   "M04"
+  ],
+  "FULTON_ST_229": [
+   "229",
+   "418",
+   "A38",
+   "M22"
+  ],
+  "FULTON_ST_G36": [
+   "G36"
+  ],
+  "GATES_AV": [
+   "J30"
+  ],
+  "GRAHAM_AV": [
+   "L11"
+  ],
+  "GRAND_ARMY_PLAZA": [
+   "237"
+  ],
+  "GRAND_AV_NEWTOWN": [
+   "G12"
+  ],
+  "GRAND_CENTRAL_42_ST": [
+   "631",
+   "723",
+   "901"
+  ],
+  "GRAND_ST_D22": [
+   "D22"
+  ],
+  "GRAND_ST_L12": [
+   "L12"
+  ],
+  "GRANT_AV": [
+   "A57"
+  ],
+  "GRANT_CITY": [
+   "S23"
+  ],
+  "GRASMERE": [
+   "S27"
+  ],
+  "GREAT_KILLS": [
+   "S19"
+  ],
+  "GREENPOINT_AV": [
+   "G26"
+  ],
+  "GUN_HILL_RD_208": [
+   "208"
+  ],
+  "GUN_HILL_RD_503": [
+   "503"
+  ],
+  "HALSEY_ST_J29": [
+   "J29"
+  ],
+  "HALSEY_ST_L19": [
+   "L19"
+  ],
+  "HARLEM_148_ST": [
+   "301"
+  ],
+  "HEWES_ST": [
+   "M14"
+  ],
+  "HIGH_ST": [
+   "A40"
+  ],
+  "HOUSTON_ST": [
+   "134"
+  ],
+  "HOWARD_BEACH_JFK_AIRPORT": [
+   "H03"
+  ],
+  "HOYT_SCHERMERHORN_STS": [
+   "A42"
+  ],
+  "HOYT_ST": [
+   "233"
+  ],
+  "HUGUENOT": [
+   "S16"
+  ],
+  "HUNTERS_POINT_AV": [
+   "720"
+  ],
+  "HUNTS_POINT_AV": [
+   "613"
+  ],
+  "INTERVALE_AV": [
+   "218"
+  ],
+  "INWOOD_207_ST": [
+   "A02"
+  ],
+  "JACKSON_AV": [
+   "220"
+  ],
+  "JAMAICA_179_ST": [
+   "F01"
+  ],
+  "JAMAICA_CENTER_PARSONS_ARCHER": [
+   "G05"
+  ],
+  "JAMAICA_VAN_WYCK": [
+   "G07"
+  ],
+  "JAY_ST_METROTECH": [
+   "A41",
+   "R29"
+  ],
+  "JEFFERSON_AV": [
+   "S24"
+  ],
+  "JEFFERSON_ST": [
+   "L15"
+  ],
+  "JUNCTION_BLVD": [
+   "707"
+  ],
+  "JUNIUS_ST": [
+   "254"
+  ],
+  "KEW_GARDENS_UNION_TPKE": [
+   "F06"
+  ],
+  "KINGSBRIDGE_RD_406": [
+   "406"
+  ],
+  "KINGSBRIDGE_RD_D04": [
+   "D04"
+  ],
+  "KINGSTON_AV": [
+   "249"
+  ],
+  "KINGSTON_THROOP_AVS": [
+   "A47"
+  ],
+  "KINGS_HWY_D35": [
+   "D35"
+  ],
+  "KINGS_HWY_F35": [
+   "F35"
+  ],
+  "KINGS_HWY_N08": [
+   "N08"
+  ],
+  "KNICKERBOCKER_AV": [
+   "M09"
+  ],
+  "KOSCIUSZKO_ST": [
+   "J31"
+  ],
+  "LAFAYETTE_AV": [
+   "A43"
+  ],
+  "LEXINGTON_AV_63_ST": [
+   "B08"
+  ],
+  "LIBERTY_AV": [
+   "A52"
+  ],
+  "LIVONIA_AV": [
+   "L26"
+  ],
+  "LONGWOOD_AV": [
+   "614"
+  ],
+  "LORIMER_ST": [
+   "M13"
+  ],
+  "MARBLE_HILL_225_ST": [
+   "106"
+  ],
+  "MARCY_AV": [
+   "M16"
+  ],
+  "METROPOLITAN_AV": [
+   "G29",
+   "L10"
+  ],
+  "METS_WILLETS_POINT": [
+   "702"
+  ],
+  "MIDDLETOWN_RD": [
+   "603"
+  ],
+  "MIDDLE_VILLAGE_METROPOLITAN_AV": [
+   "M01"
+  ],
+  "MONTROSE_AV": [
+   "L13"
+  ],
+  "MORGAN_AV": [
+   "L14"
+  ],
+  "MORRISON_AV_SOUNDVIEW": [
+   "610"
+  ],
+  "MORRIS_PARK": [
+   "505"
+  ],
+  "MOSHOLU_PKWY": [
+   "402"
+  ],
+  "MT_EDEN_AV": [
+   "411"
+  ],
+  "MYRTLE_AV": [
+   "M11"
+  ],
+  "MYRTLE_WILLOUGHBY_AVS": [
+   "G32"
+  ],
+  "MYRTLE_WYCKOFF_AVS": [
+   "L17",
+   "M08"
+  ],
+  "NASSAU_AV": [
+   "G28"
+  ],
+  "NECK_RD": [
+   "D38"
+  ],
+  "NEPTUNE_AV": [
+   "F39"
+  ],
+  "NEREID_AV": [
+   "204"
+  ],
+  "NEVINS_ST": [
+   "234"
+  ],
+  "NEWKIRK_AV_LITTLE_HAITI": [
+   "246"
+  ],
+  "NEWKIRK_PLAZA": [
+   "D31"
+  ],
+  "NEW_DORP": [
+   "S22"
+  ],
+  "NEW_LOTS_AV_257": [
+   "257"
+  ],
+  "NEW_LOTS_AV_L27": [
+   "L27"
+  ],
+  "NORTHERN_BLVD": [
+   "G16"
+  ],
+  "NORWOOD_205_ST": [
+   "D01"
+  ],
+  "NORWOOD_AV": [
+   "J21"
+  ],
+  "NOSTRAND_AV_248": [
+   "248"
+  ],
+  "NOSTRAND_AV_A46": [
+   "A46"
+  ],
+  "OAKWOOD_HEIGHTS": [
+   "S21"
+  ],
+  "OCEAN_PKWY": [
+   "D41"
+  ],
+  "OLD_TOWN": [
+   "S26"
+  ],
+  "OZONE_PARK_LEFFERTS_BLVD": [
+   "A65"
+  ],
+  "PARKCHESTER": [
+   "608"
+  ],
+  "PARKSIDE_AV": [
+   "D27"
+  ],
+  "PARK_PL": [
+   "S03"
+  ],
+  "PARK_PLACE": [
+   "228",
+   "A36",
+   "E01",
+   "R25"
+  ],
+  "PARSONS_BLVD": [
+   "F03"
+  ],
+  "PELHAM_BAY_PARK": [
+   "601"
+  ],
+  "PELHAM_PKWY_211": [
+   "211"
+  ],
+  "PELHAM_PKWY_504": [
+   "504"
+  ],
+  "PENNSYLVANIA_AV": [
+   "255"
+  ],
+  "PLEASANT_PLAINS": [
+   "S14"
+  ],
+  "PRESIDENT_ST_MEDGAR_EVERS_COLLEGE": [
+   "241"
+  ],
+  "PRINCE_ST": [
+   "R22"
+  ],
+  "PRINCE_S_BAY": [
+   "S15"
+  ],
+  "PROSPECT_AV_219": [
+   "219"
+  ],
+  "PROSPECT_AV_R34": [
+   "R34"
+  ],
+  "PROSPECT_PARK": [
+   "D26"
+  ],
+  "QUEENSBORO_PLAZA": [
+   "718",
+   "R09"
+  ],
+  "QUEENS_PLAZA": [
+   "G21"
+  ],
+  "RALPH_AV": [
+   "A49"
+  ],
+  "RECTOR_ST_139": [
+   "139"
+  ],
+  "RECTOR_ST_R26": [
+   "R26"
+  ],
+  "RICHMOND_VALLEY": [
+   "S13"
+  ],
+  "ROCKAWAY_AV_253": [
+   "253"
+  ],
+  "ROCKAWAY_AV_A50": [
+   "A50"
+  ],
+  "ROCKAWAY_BLVD": [
+   "A61"
+  ],
+  "ROCKAWAY_PARK_BEACH_116_ST": [
+   "H15"
+  ],
+  "ROOSEVELT_ISLAND": [
+   "B06"
+  ],
+  "S103_ST_119": [
+   "119"
+  ],
+  "S103_ST_624": [
+   "624"
+  ],
+  "S103_ST_A18": [
+   "A18"
+  ],
+  "S103_ST_CORONA_PLAZA": [
+   "706"
+  ],
+  "S104_ST_A63": [
+   "A63"
+  ],
+  "S104_ST_J14": [
+   "J14"
+  ],
+  "S110_ST": [
+   "623"
+  ],
+  "S110_ST_MALCOLM_X_PLAZA": [
+   "227"
+  ],
+  "S111_ST_705": [
+   "705"
+  ],
+  "S111_ST_A64": [
+   "A64"
+  ],
+  "S111_ST_J13": [
+   "J13"
+  ],
+  "S116_ST_226": [
+   "226"
+  ],
+  "S116_ST_622": [
+   "622"
+  ],
+  "S116_ST_A16": [
+   "A16"
+  ],
+  "S116_ST_COLUMBIA_UNIVERSITY": [
+   "117"
+  ],
+  "S121_ST": [
+   "J12"
+  ],
+  "S125_ST_116": [
+   "116"
+  ],
+  "S125_ST_225": [
+   "225"
+  ],
+  "S125_ST_621": [
+   "621"
+  ],
+  "S125_ST_A15": [
+   "A15"
+  ],
+  "S135_ST_224": [
+   "224"
+  ],
+  "S135_ST_A14": [
+   "A14"
+  ],
+  "S137_ST_CITY_COLLEGE": [
+   "115"
+  ],
+  "S138_ST_GRAND_CONCOURSE": [
+   "416"
+  ],
+  "S145_ST_114": [
+   "114"
+  ],
+  "S145_ST_302": [
+   "302"
+  ],
+  "S145_ST_A12": [
+   "A12",
+   "D13"
+  ],
+  "S149_ST_HOSTOS": [
+   "222",
+   "415"
+  ],
+  "S14_ST_132": [
+   "132",
+   "D19",
+   "L02"
+  ],
+  "S14_ST_A31": [
+   "A31",
+   "L01"
+  ],
+  "S14_ST_UNION_SQ": [
+   "635",
+   "L03",
+   "R20"
+  ],
+  "S155_ST_A11": [
+   "A11"
+  ],
+  "S155_ST_D12": [
+   "D12"
+  ],
+  "S157_ST": [
+   "113"
+  ],
+  "S15_ST_PROSPECT_PARK": [
+   "F25"
+  ],
+  "S161_ST_YANKEE_STADIUM": [
+   "414",
+   "D11"
+  ],
+  "S163_ST_AMSTERDAM_AV": [
+   "A10"
+  ],
+  "S167_ST_413": [
+   "413"
+  ],
+  "S167_ST_D10": [
+   "D10"
+  ],
+  "S168_ST_WASHINGTON_HTS": [
+   "112",
+   "A09"
+  ],
+  "S169_ST": [
+   "F02"
+  ],
+  "S170_ST_412": [
+   "412"
+  ],
+  "S170_ST_D09": [
+   "D09"
+  ],
+  "S174_175_STS": [
+   "D08"
+  ],
+  "S174_ST": [
+   "215"
+  ],
+  "S175_ST": [
+   "A07"
+  ],
+  "S176_ST": [
+   "410"
+  ],
+  "S181_ST_111": [
+   "111"
+  ],
+  "S181_ST_A06": [
+   "A06"
+  ],
+  "S182_183_STS": [
+   "D06"
+  ],
+  "S183_ST": [
+   "408"
+  ],
+  "S18_AV_B19": [
+   "B19"
+  ],
+  "S18_AV_F30": [
+   "F30"
+  ],
+  "S18_AV_N05": [
+   "N05"
+  ],
+  "S18_ST": [
+   "131"
+  ],
+  "S190_ST": [
+   "A05"
+  ],
+  "S191_ST": [
+   "110"
+  ],
+  "S1_AV": [
+   "L06"
+  ],
+  "S207_ST": [
+   "108"
+  ],
+  "S20_AV_B20": [
+   "B20"
+  ],
+  "S20_AV_N06": [
+   "N06"
+  ],
+  "S215_ST": [
+   "107"
+  ],
+  "S219_ST": [
+   "207"
+  ],
+  "S21_ST": [
+   "G24"
+  ],
+  "S21_ST_QUEENSBRIDGE": [
+   "B04"
+  ],
+  "S225_ST": [
+   "206"
+  ],
+  "S231_ST": [
+   "104"
+  ],
+  "S233_ST": [
+   "205"
+  ],
+  "S238_ST": [
+   "103"
+  ],
+  "S23_ST_130": [
+   "130"
+  ],
+  "S23_ST_A30": [
+   "A30"
+  ],
+  "S23_ST_BARUCH_COLLEGE": [
+   "634"
+  ],
+  "S23_ST_D18": [
+   "D18"
+  ],
+  "S23_ST_R19": [
+   "R19"
+  ],
+  "S25_AV": [
+   "B22"
+  ],
+  "S25_ST": [
+   "R35"
+  ],
+  "S28_ST_129": [
+   "129"
+  ],
+  "S28_ST_633": [
+   "633"
+  ],
+  "S28_ST_R18": [
+   "R18"
+  ],
+  "S2_AV": [
+   "F14"
+  ],
+  "S30_AV": [
+   "R04"
+  ],
+  "S33_ST": [
+   "632"
+  ],
+  "S33_ST_RAWSON_ST": [
+   "716"
+  ],
+  "S34_ST_HERALD_SQ": [
+   "D17",
+   "R17"
+  ],
+  "S34_ST_HUDSON_YARDS": [
+   "726"
+  ],
+  "S34_ST_PENN_STATION_128": [
+   "128"
+  ],
+  "S34_ST_PENN_STATION_A28": [
+   "A28"
+  ],
+  "S36_AV": [
+   "R06"
+  ],
+  "S36_ST_G20": [
+   "G20"
+  ],
+  "S36_ST_R36": [
+   "R36"
+  ],
+  "S39_AV_DUTCH_KILLS": [
+   "R08"
+  ],
+  "S3_AV": [
+   "L05"
+  ],
+  "S3_AV_138_ST": [
+   "619"
+  ],
+  "S3_AV_149_ST": [
+   "221"
+  ],
+  "S40_ST_LOWERY_ST": [
+   "715"
+  ],
+  "S45_ST": [
+   "R39"
+  ],
+  "S46_ST": [
+   "G18"
+  ],
+  "S46_ST_BLISS_ST": [
+   "714"
+  ],
+  "S47_50_STS_ROCKEFELLER_CTR": [
+   "D15"
+  ],
+  "S49_ST": [
+   "R15"
+  ],
+  "S4_AV_9_ST": [
+   "F23",
+   "R33"
+  ],
+  "S50_ST_126": [
+   "126"
+  ],
+  "S50_ST_A25": [
+   "A25"
+  ],
+  "S50_ST_B14": [
+   "B14"
+  ],
+  "S51_ST": [
+   "630",
+   "F11"
+  ],
+  "S52_ST": [
+   "713"
+  ],
+  "S53_ST": [
+   "R40"
+  ],
+  "S55_ST": [
+   "B15"
+  ],
+  "S57_ST": [
+   "B10"
+  ],
+  "S57_ST_7_AV": [
+   "R14"
+  ],
+  "S59_ST_629": [
+   "629",
+   "R11"
+  ],
+  "S59_ST_COLUMBUS_CIRCLE": [
+   "125",
+   "A24"
+  ],
+  "S59_ST_R41": [
+   "R41"
+  ],
+  "S5_AV": [
+   "724",
+   "D16"
+  ],
+  "S5_AV_53_ST": [
+   "F12"
+  ],
+  "S5_AV_59_ST": [
+   "R13"
+  ],
+  "S61_ST_WOODSIDE": [
+   "712"
+  ],
+  "S62_ST": [
+   "B16",
+   "N04"
+  ],
+  "S63_DR_REGO_PARK": [
+   "G10"
+  ],
+  "S65_ST": [
+   "G15"
+  ],
+  "S66_ST_LINCOLN_CENTER": [
+   "124"
+  ],
+  "S67_AV": [
+   "G09"
+  ],
+  "S68_ST_HUNTER_COLLEGE": [
+   "628"
+  ],
+  "S69_ST": [
+   "711"
+  ],
+  "S71_ST": [
+   "B17"
+  ],
+  "S72_ST_123": [
+   "123"
+  ],
+  "S72_ST_A22": [
+   "A22"
+  ],
+  "S72_ST_Q03": [
+   "Q03"
+  ],
+  "S74_ST_BROADWAY": [
+   "710",
+   "G14"
+  ],
+  "S75_AV": [
+   "F07"
+  ],
+  "S75_ST_ELDERTS_LN": [
+   "J17"
+  ],
+  "S77_ST_627": [
+   "627"
+  ],
+  "S77_ST_R43": [
+   "R43"
+  ],
+  "S79_ST_122": [
+   "122"
+  ],
+  "S79_ST_B18": [
+   "B18"
+  ],
+  "S7_AV_D14": [
+   "D14"
+  ],
+  "S7_AV_D25": [
+   "D25"
+  ],
+  "S7_AV_F24": [
+   "F24"
+  ],
+  "S80_ST": [
+   "A59"
+  ],
+  "S81_ST_MUSEUM_OF_NATURAL_HISTORY": [
+   "A21"
+  ],
+  "S82_ST_JACKSON_HTS": [
+   "709"
+  ],
+  "S85_ST_FOREST_PKWY": [
+   "J16"
+  ],
+  "S86_ST_121": [
+   "121"
+  ],
+  "S86_ST_626": [
+   "626"
+  ],
+  "S86_ST_A20": [
+   "A20"
+  ],
+  "S86_ST_N10": [
+   "N10"
+  ],
+  "S86_ST_Q04": [
+   "Q04"
+  ],
+  "S86_ST_R44": [
+   "R44"
+  ],
+  "S88_ST": [
+   "A60"
+  ],
+  "S8_AV": [
+   "N02"
+  ],
+  "S8_ST_NYU": [
+   "R21"
+  ],
+  "S90_ST_ELMHURST_AV": [
+   "708"
+  ],
+  "S96_ST_120": [
+   "120"
+  ],
+  "S96_ST_625": [
+   "625"
+  ],
+  "S96_ST_A19": [
+   "A19"
+  ],
+  "S96_ST_Q05": [
+   "Q05"
+  ],
+  "S9_AV": [
+   "B12"
+  ],
+  "SARATOGA_AV": [
+   "252"
+  ],
+  "SENECA_AV": [
+   "M06"
+  ],
+  "SHEEPSHEAD_BAY": [
+   "D39"
+  ],
+  "SHEPHERD_AV": [
+   "A54"
+  ],
+  "SIMPSON_ST": [
+   "217"
+  ],
+  "SMITH_9_STS": [
+   "F22"
+  ],
+  "SOUTH_FERRY": [
+   "142",
+   "R27"
+  ],
+  "SPRING_ST_638": [
+   "638"
+  ],
+  "SPRING_ST_A33": [
+   "A33"
+  ],
+  "STAPLETON": [
+   "S29"
+  ],
+  "STEINWAY_ST": [
+   "G19"
+  ],
+  "STERLING_ST": [
+   "242"
+  ],
+  "ST_GEORGE": [
+   "S31"
+  ],
+  "ST_LAWRENCE_AV": [
+   "609"
+  ],
+  "SUTPHIN_BLVD": [
+   "F04"
+  ],
+  "SUTPHIN_BLVD_ARCHER_AV_JFK_AIRPORT": [
+   "G06"
+  ],
+  "SUTTER_AV": [
+   "L25"
+  ],
+  "SUTTER_AV_RUTLAND_RD": [
+   "251"
+  ],
+  "TIMES_SQ_42_ST": [
+   "127",
+   "725",
+   "902",
+   "A27",
+   "R16"
+  ],
+  "TOMPKINSVILLE": [
+   "S30"
+  ],
+  "TOTTENVILLE": [
+   "S09"
+  ],
+  "TREMONT_AV": [
+   "D07"
+  ],
+  "UNION_ST": [
+   "R32"
+  ],
+  "UTICA_AV": [
+   "A48"
+  ],
+  "VAN_CORTLANDT_PARK_242_ST": [
+   "101"
+  ],
+  "VAN_SICLEN_AV_256": [
+   "256"
+  ],
+  "VAN_SICLEN_AV_A53": [
+   "A53"
+  ],
+  "VAN_SICLEN_AV_J23": [
+   "J23"
+  ],
+  "VERNON_BLVD_JACKSON_AV": [
+   "721"
+  ],
+  "WAKEFIELD_241_ST": [
+   "201"
+  ],
+  "WALL_ST_230": [
+   "230"
+  ],
+  "WALL_ST_419": [
+   "419"
+  ],
+  "WESTCHESTER_SQ_E_TREMONT_AV": [
+   "604"
+  ],
+  "WEST_FARMS_SQ_E_TREMONT_AV": [
+   "214"
+  ],
+  "WHITLOCK_AV": [
+   "612"
+  ],
+  "WILSON_AV": [
+   "L20"
+  ],
+  "WINTHROP_ST": [
+   "243"
+  ],
+  "WOODHAVEN_BLVD_G11": [
+   "G11"
+  ],
+  "WOODHAVEN_BLVD_J15": [
+   "J15"
+  ],
+  "WOODLAWN": [
+   "401"
+  ],
+  "WTC_CORTLANDT": [
+   "138"
+  ],
+  "W_4_ST_WASH_SQ": [
+   "A32",
+   "D20"
+  ],
+  "W_8_ST_NY_AQUARIUM": [
+   "D42"
+  ],
+  "YORK_ST": [
+   "F18"
+  ],
+  "ZEREGA_AV": [
+   "606"
+  ]
+ },
+ "aliases": {
+  "BOTANIC_GARDEN": "FRANKLIN_AV_MEDGAR_EVERS_COLLEGE",
+  "BROADWAY_LAFAYETTE_ST": "BLEECKER_ST",
+  "CHAMBERS_ST_A36": "PARK_PLACE",
+  "CHAMBERS_ST_M21": "BROOKLYN_BRIDGE_CITY_HALL",
+  "CORTLANDT_ST": "PARK_PLACE",
+  "COURT_SQ_23_ST": "COURT_SQ",
+  "COURT_ST": "BOROUGH_HALL",
+  "JACKSON_HTS_ROOSEVELT_AV": "S74_ST_BROADWAY",
+  "LEXINGTON_AV_53_ST": "S51_ST",
+  "LEXINGTON_AV_59_ST": "S59_ST_629",
+  "LORIMER_ST_L10": "METROPOLITAN_AV",
+  "NEW_UTRECHT_AV": "S62_ST",
+  "S168_ST": "S168_ST_WASHINGTON_HTS",
+  "S42_ST_BRYANT_PK": "S5_AV",
+  "S42_ST_PORT_AUTHORITY_BUS_TERMINAL": "TIMES_SQ_42_ST",
+  "S6_AV": "S14_ST_132",
+  "S8_AV_L01": "S14_ST_A31",
+  "WHITEHALL_ST_SOUTH_FERRY": "SOUTH_FERRY",
+  "WORLD_TRADE_CENTER": "PARK_PLACE"
+ },
+ "stop_names": {
+  "101": "Van Cortlandt Park-242 St",
+  "103": "238 St",
+  "104": "231 St",
+  "106": "Marble Hill-225 St",
+  "107": "215 St",
+  "108": "207 St",
+  "109": "Dyckman St",
+  "110": "191 St",
+  "111": "181 St",
+  "112": "168 St-Washington Hts",
+  "113": "157 St",
+  "114": "145 St",
+  "115": "137 St-City College",
+  "116": "125 St",
+  "117": "116 St-Columbia University",
+  "118": "Cathedral Pkwy (110 St)",
+  "119": "103 St",
+  "120": "96 St",
+  "121": "86 St",
+  "122": "79 St",
+  "123": "72 St",
+  "124": "66 St-Lincoln Center",
+  "125": "59 St-Columbus Circle",
+  "126": "50 St",
+  "127": "Times Sq-42 St",
+  "128": "34 St-Penn Station",
+  "129": "28 St",
+  "130": "23 St",
+  "131": "18 St",
+  "132": "14 St",
+  "133": "Christopher St-Stonewall",
+  "134": "Houston St",
+  "135": "Canal St",
+  "136": "Franklin St",
+  "137": "Chambers St",
+  "138": "WTC Cortlandt",
+  "139": "Rector St",
+  "140": "South Ferry Loop",
+  "142": "South Ferry",
+  "201": "Wakefield-241 St",
+  "204": "Nereid Av",
+  "205": "233 St",
+  "206": "225 St",
+  "207": "219 St",
+  "208": "Gun Hill Rd",
+  "209": "Burke Av",
+  "210": "Allerton Av",
+  "211": "Pelham Pkwy",
+  "212": "Bronx Park East",
+  "213": "E 180 St",
+  "214": "West Farms Sq-E Tremont Av",
+  "215": "174 St",
+  "216": "Freeman St",
+  "217": "Simpson St",
+  "218": "Intervale Av",
+  "219": "Prospect Av",
+  "220": "Jackson Av",
+  "221": "3 Av-149 St",
+  "222": "149 St-Hostos",
+  "224": "135 St",
+  "225": "125 St",
+  "226": "116 St",
+  "227": "110 St-Malcolm X Plaza",
+  "228": "Park Place",
+  "229": "Fulton St",
+  "230": "Wall St",
+  "231": "Clark St",
+  "232": "Borough Hall",
+  "233": "Hoyt St",
+  "234": "Nevins St",
+  "235": "Atlantic Av-Barclays Ctr",
+  "236": "Bergen St",
+  "237": "Grand Army Plaza",
+  "238": "Eastern Pkwy-Brooklyn Museum",
+  "239": "Franklin Av-Medgar Evers College",
+  "241": "President St-Medgar Evers College",
+  "242": "Sterling St",
+  "243": "Winthrop St",
+  "244": "Church Av",
+  "245": "Beverly Rd",
+  "246": "Newkirk Av-Little Haiti",
+  "247": "Flatbush Av-Brooklyn College",
+  "248": "Nostrand Av",
+  "249": "Kingston Av",
+  "250": "Crown Hts-Utica Av",
+  "251": "Sutter Av-Rutland Rd",
+  "252": "Saratoga Av",
+  "253": "Rockaway Av",
+  "254": "Junius St",
+  "255": "Pennsylvania Av",
+  "256": "Van Siclen Av",
+  "257": "New Lots Av",
+  "301": "Harlem-148 St",
+  "302": "145 St",
+  "401": "Woodlawn",
+  "402": "Mosholu Pkwy",
+  "405": "Bedford Park Blvd-Lehman College",
+  "406": "Kingsbridge Rd",
+  "407": "Fordham Rd",
+  "408": "183 St",
+  "409": "Burnside Av",
+  "410": "176 St",
+  "411": "Mt Eden Av",
+  "412": "170 St",
+  "413": "167 St",
+  "414": "161 St-Yankee Stadium",
+  "415": "149 St-Hostos",
+  "416": "138 St-Grand Concourse",
+  "418": "Fulton St",
+  "419": "Wall St",
+  "420": "Bowling Green",
+  "423": "Borough Hall",
+  "501": "Eastchester-Dyre Av",
+  "502": "Baychester Av",
+  "503": "Gun Hill Rd",
+  "504": "Pelham Pkwy",
+  "505": "Morris Park",
+  "601": "Pelham Bay Park",
+  "602": "Buhre Av",
+  "603": "Middletown Rd",
+  "604": "Westchester Sq-E Tremont Av",
+  "606": "Zerega Av",
+  "607": "Castle Hill Av",
+  "608": "Parkchester",
+  "609": "St Lawrence Av",
+  "610": "Morrison Av-Soundview",
+  "611": "Elder Av",
+  "612": "Whitlock Av",
+  "613": "Hunts Point Av",
+  "614": "Longwood Av",
+  "615": "E 149 St",
+  "616": "E 143 St-St Mary's St",
+  "617": "Cypress Av",
+  "618": "Brook Av",
+  "619": "3 Av-138 St",
+  "621": "125 St",
+  "622": "116 St",
+  "623": "110 St",
+  "624": "103 St",
+  "625": "96 St",
+  "626": "86 St",
+  "627": "77 St",
+  "628": "68 St-Hunter College",
+  "629": "59 St",
+  "630": "51 St",
+  "631": "Grand Central-42 St",
+  "632": "33 St",
+  "633": "28 St",
+  "634": "23 St-Baruch College",
+  "635": "14 St-Union Sq",
+  "636": "Astor Pl",
+  "637": "Bleecker St",
+  "638": "Spring St",
+  "639": "Canal St",
+  "640": "Brooklyn Bridge-City Hall",
+  "701": "Flushing-Main St",
+  "702": "Mets-Willets Point",
+  "705": "111 St",
+  "706": "103 St-Corona Plaza",
+  "707": "Junction Blvd",
+  "708": "90 St-Elmhurst Av",
+  "709": "82 St-Jackson Hts",
+  "710": "74 St-Broadway",
+  "711": "69 St",
+  "712": "61 St-Woodside",
+  "713": "52 St",
+  "714": "46 St-Bliss St",
+  "715": "40 St-Lowery St",
+  "716": "33 St-Rawson St",
+  "718": "Queensboro Plaza",
+  "719": "Court Sq",
+  "720": "Hunters Point Av",
+  "721": "Vernon Blvd-Jackson Av",
+  "723": "Grand Central-42 St",
+  "724": "5 Av",
+  "725": "Times Sq-42 St",
+  "726": "34 St-Hudson Yards",
+  "901": "Grand Central-42 St",
+  "902": "Times Sq-42 St",
+  "A02": "Inwood-207 St",
+  "A03": "Dyckman St",
+  "A05": "190 St",
+  "A06": "181 St",
+  "A07": "175 St",
+  "A09": "168 St",
+  "A10": "163 St-Amsterdam Av",
+  "A11": "155 St",
+  "A12": "145 St",
+  "A14": "135 St",
+  "A15": "125 St",
+  "A16": "116 St",
+  "A17": "Cathedral Pkwy (110 St)",
+  "A18": "103 St",
+  "A19": "96 St",
+  "A20": "86 St",
+  "A21": "81 St-Museum of Natural History",
+  "A22": "72 St",
+  "A24": "59 St-Columbus Circle",
+  "A25": "50 St",
+  "A27": "42 St-Port Authority Bus Terminal",
+  "A28": "34 St-Penn Station",
+  "A30": "23 St",
+  "A31": "14 St",
+  "A32": "W 4 St-Wash Sq",
+  "A33": "Spring St",
+  "A34": "Canal St",
+  "A36": "Chambers St",
+  "A38": "Fulton St",
+  "A40": "High St",
+  "A41": "Jay St-MetroTech",
+  "A42": "Hoyt-Schermerhorn Sts",
+  "A43": "Lafayette Av",
+  "A44": "Clinton-Washington Avs",
+  "A45": "Franklin Av",
+  "A46": "Nostrand Av",
+  "A47": "Kingston-Throop Avs",
+  "A48": "Utica Av",
+  "A49": "Ralph Av",
+  "A50": "Rockaway Av",
+  "A51": "Broadway Junction",
+  "A52": "Liberty Av",
+  "A53": "Van Siclen Av",
+  "A54": "Shepherd Av",
+  "A55": "Euclid Av",
+  "A57": "Grant Av",
+  "A59": "80 St",
+  "A60": "88 St",
+  "A61": "Rockaway Blvd",
+  "A63": "104 St",
+  "A64": "111 St",
+  "A65": "Ozone Park-Lefferts Blvd",
+  "B04": "21 St-Queensbridge",
+  "B06": "Roosevelt Island",
+  "B08": "Lexington Av/63 St",
+  "B10": "57 St",
+  "B12": "9 Av",
+  "B13": "Fort Hamilton Pkwy",
+  "B14": "50 St",
+  "B15": "55 St",
+  "B16": "62 St",
+  "B17": "71 St",
+  "B18": "79 St",
+  "B19": "18 Av",
+  "B20": "20 Av",
+  "B21": "Bay Pkwy",
+  "B22": "25 Av",
+  "B23": "Bay 50 St",
+  "D01": "Norwood-205 St",
+  "D03": "Bedford Park Blvd",
+  "D04": "Kingsbridge Rd",
+  "D05": "Fordham Rd",
+  "D06": "182-183 Sts",
+  "D07": "Tremont Av",
+  "D08": "174-175 Sts",
+  "D09": "170 St",
+  "D10": "167 St",
+  "D11": "161 St-Yankee Stadium",
+  "D12": "155 St",
+  "D13": "145 St",
+  "D14": "7 Av",
+  "D15": "47-50 Sts-Rockefeller Ctr",
+  "D16": "42 St-Bryant Pk",
+  "D17": "34 St-Herald Sq",
+  "D18": "23 St",
+  "D19": "14 St",
+  "D20": "W 4 St-Wash Sq",
+  "D21": "Broadway-Lafayette St",
+  "D22": "Grand St",
+  "D24": "Atlantic Av-Barclays Ctr",
+  "D25": "7 Av",
+  "D26": "Prospect Park",
+  "D27": "Parkside Av",
+  "D28": "Church Av",
+  "D29": "Beverley Rd",
+  "D30": "Cortelyou Rd",
+  "D31": "Newkirk Plaza",
+  "D32": "Avenue H",
+  "D33": "Avenue J",
+  "D34": "Avenue M",
+  "D35": "Kings Hwy",
+  "D37": "Avenue U",
+  "D38": "Neck Rd",
+  "D39": "Sheepshead Bay",
+  "D40": "Brighton Beach",
+  "D41": "Ocean Pkwy",
+  "D42": "W 8 St-NY Aquarium",
+  "D43": "Coney Island-Stillwell Av",
+  "E01": "World Trade Center",
+  "F01": "Jamaica-179 St",
+  "F02": "169 St",
+  "F03": "Parsons Blvd",
+  "F04": "Sutphin Blvd",
+  "F05": "Briarwood",
+  "F06": "Kew Gardens-Union Tpke",
+  "F07": "75 Av",
+  "F09": "Court Sq-23 St",
+  "F11": "Lexington Av/53 St",
+  "F12": "5 Av/53 St",
+  "F14": "2 Av",
+  "F15": "Delancey St-Essex St",
+  "F16": "East Broadway",
+  "F18": "York St",
+  "F20": "Bergen St",
+  "F21": "Carroll St",
+  "F22": "Smith-9 Sts",
+  "F23": "4 Av-9 St",
+  "F24": "7 Av",
+  "F25": "15 St-Prospect Park",
+  "F26": "Fort Hamilton Pkwy",
+  "F27": "Church Av",
+  "F29": "Ditmas Av",
+  "F30": "18 Av",
+  "F31": "Avenue I",
+  "F32": "Bay Pkwy",
+  "F33": "Avenue N",
+  "F34": "Avenue P",
+  "F35": "Kings Hwy",
+  "F36": "Avenue U",
+  "F38": "Avenue X",
+  "F39": "Neptune Av",
+  "G05": "Jamaica Center-Parsons/Archer",
+  "G06": "Sutphin Blvd-Archer Av-JFK Airport",
+  "G07": "Jamaica-Van Wyck",
+  "G08": "Forest Hills-71 Av",
+  "G09": "67 Av",
+  "G10": "63 Dr-Rego Park",
+  "G11": "Woodhaven Blvd",
+  "G12": "Grand Av-Newtown",
+  "G13": "Elmhurst Av",
+  "G14": "Jackson Hts-Roosevelt Av",
+  "G15": "65 St",
+  "G16": "Northern Blvd",
+  "G18": "46 St",
+  "G19": "Steinway St",
+  "G20": "36 St",
+  "G21": "Queens Plaza",
+  "G22": "Court Sq",
+  "G24": "21 St",
+  "G26": "Greenpoint Av",
+  "G28": "Nassau Av",
+  "G29": "Metropolitan Av",
+  "G30": "Broadway",
+  "G31": "Flushing Av",
+  "G32": "Myrtle-Willoughby Avs",
+  "G33": "Bedford-Nostrand Avs",
+  "G34": "Classon Av",
+  "G35": "Clinton-Washington Avs",
+  "G36": "Fulton St",
+  "H01": "Aqueduct Racetrack",
+  "H02": "Aqueduct-N Conduit Av",
+  "H03": "Howard Beach-JFK Airport",
+  "H04": "Broad Channel",
+  "H06": "Beach 67 St",
+  "H07": "Beach 60 St",
+  "H08": "Beach 44 St",
+  "H09": "Beach 36 St",
+  "H10": "Beach 25 St",
+  "H11": "Far Rockaway-Mott Av",
+  "H12": "Beach 90 St",
+  "H13": "Beach 98 St",
+  "H14": "Beach 105 St",
+  "H15": "Rockaway Park-Beach 116 St",
+  "H19": "Broad Channel",
+  "J12": "121 St",
+  "J13": "111 St",
+  "J14": "104 St",
+  "J15": "Woodhaven Blvd",
+  "J16": "85 St-Forest Pkwy",
+  "J17": "75 St-Elderts Ln",
+  "J19": "Cypress Hills",
+  "J20": "Crescent St",
+  "J21": "Norwood Av",
+  "J22": "Cleveland St",
+  "J23": "Van Siclen Av",
+  "J24": "Alabama Av",
+  "J27": "Broadway Junction",
+  "J28": "Chauncey St",
+  "J29": "Halsey St",
+  "J30": "Gates Av",
+  "J31": "Kosciuszko St",
+  "L01": "8 Av",
+  "L02": "6 Av",
+  "L03": "14 St-Union Sq",
+  "L05": "3 Av",
+  "L06": "1 Av",
+  "L08": "Bedford Av",
+  "L10": "Lorimer St",
+  "L11": "Graham Av",
+  "L12": "Grand St",
+  "L13": "Montrose Av",
+  "L14": "Morgan Av",
+  "L15": "Jefferson St",
+  "L16": "DeKalb Av",
+  "L17": "Myrtle-Wyckoff Avs",
+  "L19": "Halsey St",
+  "L20": "Wilson Av",
+  "L21": "Bushwick Av-Aberdeen St",
+  "L22": "Broadway Junction",
+  "L24": "Atlantic Av",
+  "L25": "Sutter Av",
+  "L26": "Livonia Av",
+  "L27": "New Lots Av",
+  "L28": "East 105 St",
+  "L29": "Canarsie-Rockaway Pkwy",
+  "M01": "Middle Village-Metropolitan Av",
+  "M04": "Fresh Pond Rd",
+  "M05": "Forest Av",
+  "M06": "Seneca Av",
+  "M08": "Myrtle-Wyckoff Avs",
+  "M09": "Knickerbocker Av",
+  "M10": "Central Av",
+  "M11": "Myrtle Av",
+  "M12": "Flushing Av",
+  "M13": "Lorimer St",
+  "M14": "Hewes St",
+  "M16": "Marcy Av",
+  "M18": "Delancey St-Essex St",
+  "M19": "Bowery",
+  "M20": "Canal St",
+  "M21": "Chambers St",
+  "M22": "Fulton St",
+  "M23": "Broad St",
+  "N02": "8 Av",
+  "N03": "Fort Hamilton Pkwy",
+  "N04": "New Utrecht Av",
+  "N05": "18 Av",
+  "N06": "20 Av",
+  "N07": "Bay Pkwy",
+  "N08": "Kings Hwy",
+  "N09": "Avenue U",
+  "N10": "86 St",
+  "N12": "S.B. Coney Island",
+  "Q01": "Canal St",
+  "Q03": "72 St",
+  "Q04": "86 St",
+  "Q05": "96 St",
+  "R01": "Astoria-Ditmars Blvd",
+  "R03": "Astoria Blvd",
+  "R04": "30 Av",
+  "R05": "Broadway",
+  "R06": "36 Av",
+  "R08": "39 Av-Dutch Kills",
+  "R09": "Queensboro Plaza",
+  "R11": "Lexington Av/59 St",
+  "R13": "5 Av/59 St",
+  "R14": "57 St-7 Av",
+  "R15": "49 St",
+  "R16": "Times Sq-42 St",
+  "R17": "34 St-Herald Sq",
+  "R18": "28 St",
+  "R19": "23 St",
+  "R20": "14 St-Union Sq",
+  "R21": "8 St-NYU",
+  "R22": "Prince St",
+  "R23": "Canal St",
+  "R24": "City Hall",
+  "R25": "Cortlandt St",
+  "R26": "Rector St",
+  "R27": "Whitehall St-South Ferry",
+  "R28": "Court St",
+  "R29": "Jay St-MetroTech",
+  "R30": "DeKalb Av",
+  "R31": "Atlantic Av-Barclays Ctr",
+  "R32": "Union St",
+  "R33": "4 Av-9 St",
+  "R34": "Prospect Av",
+  "R35": "25 St",
+  "R36": "36 St",
+  "R39": "45 St",
+  "R40": "53 St",
+  "R41": "59 St",
+  "R42": "Bay Ridge Av",
+  "R43": "77 St",
+  "R44": "86 St",
+  "R45": "Bay Ridge-95 St",
+  "S01": "Franklin Av",
+  "S03": "Park Pl",
+  "S04": "Botanic Garden",
+  "S09": "Tottenville",
+  "S11": "Arthur Kill",
+  "S13": "Richmond Valley",
+  "S14": "Pleasant Plains",
+  "S15": "Prince's Bay",
+  "S16": "Huguenot",
+  "S17": "Annadale",
+  "S18": "Eltingville",
+  "S19": "Great Kills",
+  "S20": "Bay Terrace",
+  "S21": "Oakwood Heights",
+  "S22": "New Dorp",
+  "S23": "Grant City",
+  "S24": "Jefferson Av",
+  "S25": "Dongan Hills",
+  "S26": "Old Town",
+  "S27": "Grasmere",
+  "S28": "Clifton",
+  "S29": "Stapleton",
+  "S30": "Tompkinsville",
+  "S31": "St George"
+ },
+ "stop_boroughs": {
+  "101": "Bronx",
+  "103": "Bronx",
+  "104": "Bronx",
+  "106": "Manhattan",
+  "107": "Manhattan",
+  "108": "Manhattan",
+  "109": "Manhattan",
+  "110": "Manhattan",
+  "111": "Manhattan",
+  "112": "Manhattan",
+  "113": "Manhattan",
+  "114": "Manhattan",
+  "115": "Manhattan",
+  "116": "Manhattan",
+  "117": "Manhattan",
+  "118": "Manhattan",
+  "119": "Manhattan",
+  "120": "Manhattan",
+  "121": "Manhattan",
+  "122": "Manhattan",
+  "123": "Manhattan",
+  "124": "Manhattan",
+  "125": "Manhattan",
+  "126": "Manhattan",
+  "127": "Manhattan",
+  "128": "Manhattan",
+  "129": "Manhattan",
+  "130": "Manhattan",
+  "131": "Manhattan",
+  "132": "Manhattan",
+  "133": "Manhattan",
+  "134": "Manhattan",
+  "135": "Manhattan",
+  "136": "Manhattan",
+  "137": "Manhattan",
+  "138": "Manhattan",
+  "139": "Manhattan",
+  "142": "Manhattan",
+  "201": "Bronx",
+  "204": "Bronx",
+  "205": "Bronx",
+  "206": "Bronx",
+  "207": "Bronx",
+  "208": "Bronx",
+  "209": "Bronx",
+  "210": "Bronx",
+  "211": "Bronx",
+  "212": "Bronx",
+  "213": "Bronx",
+  "214": "Bronx",
+  "215": "Bronx",
+  "216": "Bronx",
+  "217": "Bronx",
+  "218": "Bronx",
+  "219": "Bronx",
+  "220": "Bronx",
+  "221": "Bronx",
+  "222": "Bronx",
+  "224": "Manhattan",
+  "225": "Manhattan",
+  "226": "Manhattan",
+  "227": "Manhattan",
+  "228": "Manhattan",
+  "229": "Manhattan",
+  "230": "Manhattan",
+  "231": "Brooklyn",
+  "232": "Brooklyn",
+  "233": "Brooklyn",
+  "234": "Brooklyn",
+  "235": "Brooklyn",
+  "236": "Brooklyn",
+  "237": "Brooklyn",
+  "238": "Brooklyn",
+  "239": "Brooklyn",
+  "241": "Brooklyn",
+  "242": "Brooklyn",
+  "243": "Brooklyn",
+  "244": "Brooklyn",
+  "245": "Brooklyn",
+  "246": "Brooklyn",
+  "247": "Brooklyn",
+  "248": "Brooklyn",
+  "249": "Brooklyn",
+  "250": "Brooklyn",
+  "251": "Brooklyn",
+  "252": "Brooklyn",
+  "253": "Brooklyn",
+  "254": "Brooklyn",
+  "255": "Brooklyn",
+  "256": "Brooklyn",
+  "257": "Brooklyn",
+  "301": "Manhattan",
+  "302": "Manhattan",
+  "401": "Bronx",
+  "402": "Bronx",
+  "405": "Bronx",
+  "406": "Bronx",
+  "407": "Bronx",
+  "408": "Bronx",
+  "409": "Bronx",
+  "410": "Bronx",
+  "411": "Bronx",
+  "412": "Bronx",
+  "413": "Bronx",
+  "414": "Bronx",
+  "415": "Bronx",
+  "416": "Bronx",
+  "418": "Manhattan",
+  "419": "Manhattan",
+  "420": "Manhattan",
+  "423": "Brooklyn",
+  "501": "Bronx",
+  "502": "Bronx",
+  "503": "Bronx",
+  "504": "Bronx",
+  "505": "Bronx",
+  "601": "Bronx",
+  "602": "Bronx",
+  "603": "Bronx",
+  "604": "Bronx",
+  "606": "Bronx",
+  "607": "Bronx",
+  "608": "Bronx",
+  "609": "Bronx",
+  "610": "Bronx",
+  "611": "Bronx",
+  "612": "Bronx",
+  "613": "Bronx",
+  "614": "Bronx",
+  "615": "Bronx",
+  "616": "Bronx",
+  "617": "Bronx",
+  "618": "Bronx",
+  "619": "Bronx",
+  "621": "Manhattan",
+  "622": "Manhattan",
+  "623": "Manhattan",
+  "624": "Manhattan",
+  "625": "Manhattan",
+  "626": "Manhattan",
+  "627": "Manhattan",
+  "628": "Manhattan",
+  "629": "Manhattan",
+  "630": "Manhattan",
+  "631": "Manhattan",
+  "632": "Manhattan",
+  "633": "Manhattan",
+  "634": "Manhattan",
+  "635": "Manhattan",
+  "636": "Manhattan",
+  "637": "Manhattan",
+  "638": "Manhattan",
+  "639": "Manhattan",
+  "640": "Manhattan",
+  "701": "Queens",
+  "702": "Queens",
+  "705": "Queens",
+  "706": "Queens",
+  "707": "Queens",
+  "708": "Queens",
+  "709": "Queens",
+  "710": "Queens",
+  "711": "Queens",
+  "712": "Queens",
+  "713": "Queens",
+  "714": "Queens",
+  "715": "Queens",
+  "716": "Queens",
+  "718": "Queens",
+  "719": "Queens",
+  "720": "Queens",
+  "721": "Queens",
+  "723": "Manhattan",
+  "724": "Manhattan",
+  "725": "Manhattan",
+  "726": "Manhattan",
+  "901": "Manhattan",
+  "902": "Manhattan",
+  "A02": "Manhattan",
+  "A03": "Manhattan",
+  "A05": "Manhattan",
+  "A06": "Manhattan",
+  "A07": "Manhattan",
+  "A09": "Manhattan",
+  "A10": "Manhattan",
+  "A11": "Manhattan",
+  "A12": "Manhattan",
+  "A14": "Manhattan",
+  "A15": "Manhattan",
+  "A16": "Manhattan",
+  "A17": "Manhattan",
+  "A18": "Manhattan",
+  "A19": "Manhattan",
+  "A20": "Manhattan",
+  "A21": "Manhattan",
+  "A22": "Manhattan",
+  "A24": "Manhattan",
+  "A25": "Manhattan",
+  "A27": "Manhattan",
+  "A28": "Manhattan",
+  "A30": "Manhattan",
+  "A31": "Manhattan",
+  "A32": "Manhattan",
+  "A33": "Manhattan",
+  "A34": "Manhattan",
+  "A36": "Manhattan",
+  "A38": "Manhattan",
+  "A40": "Brooklyn",
+  "A41": "Brooklyn",
+  "A42": "Brooklyn",
+  "A43": "Brooklyn",
+  "A44": "Brooklyn",
+  "A45": "Brooklyn",
+  "A46": "Brooklyn",
+  "A47": "Brooklyn",
+  "A48": "Brooklyn",
+  "A49": "Brooklyn",
+  "A50": "Brooklyn",
+  "A51": "Brooklyn",
+  "A52": "Brooklyn",
+  "A53": "Brooklyn",
+  "A54": "Brooklyn",
+  "A55": "Brooklyn",
+  "A57": "Brooklyn",
+  "A59": "Queens",
+  "A60": "Queens",
+  "A61": "Queens",
+  "A63": "Queens",
+  "A64": "Queens",
+  "A65": "Queens",
+  "B04": "Queens",
+  "B06": "Manhattan",
+  "B08": "Manhattan",
+  "B10": "Manhattan",
+  "B12": "Brooklyn",
+  "B13": "Brooklyn",
+  "B14": "Brooklyn",
+  "B15": "Brooklyn",
+  "B16": "Brooklyn",
+  "B17": "Brooklyn",
+  "B18": "Brooklyn",
+  "B19": "Brooklyn",
+  "B20": "Brooklyn",
+  "B21": "Brooklyn",
+  "B22": "Brooklyn",
+  "B23": "Brooklyn",
+  "D01": "Bronx",
+  "D03": "Bronx",
+  "D04": "Bronx",
+  "D05": "Bronx",
+  "D06": "Bronx",
+  "D07": "Bronx",
+  "D08": "Bronx",
+  "D09": "Bronx",
+  "D10": "Bronx",
+  "D11": "Bronx",
+  "D12": "Manhattan",
+  "D13": "Manhattan",
+  "D14": "Manhattan",
+  "D15": "Manhattan",
+  "D16": "Manhattan",
+  "D17": "Manhattan",
+  "D18": "Manhattan",
+  "D19": "Manhattan",
+  "D20": "Manhattan",
+  "D21": "Manhattan",
+  "D22": "Manhattan",
+  "D24": "Brooklyn",
+  "D25": "Brooklyn",
+  "D26": "Brooklyn",
+  "D27": "Brooklyn",
+  "D28": "Brooklyn",
+  "D29": "Brooklyn",
+  "D30": "Brooklyn",
+  "D31": "Brooklyn",
+  "D32": "Brooklyn",
+  "D33": "Brooklyn",
+  "D34": "Brooklyn",
+  "D35": "Brooklyn",
+  "D37": "Brooklyn",
+  "D38": "Brooklyn",
+  "D39": "Brooklyn",
+  "D40": "Brooklyn",
+  "D41": "Brooklyn",
+  "D42": "Brooklyn",
+  "D43": "Brooklyn",
+  "E01": "Manhattan",
+  "F01": "Queens",
+  "F02": "Queens",
+  "F03": "Queens",
+  "F04": "Queens",
+  "F05": "Queens",
+  "F06": "Queens",
+  "F07": "Queens",
+  "F09": "Queens",
+  "F11": "Manhattan",
+  "F12": "Manhattan",
+  "F14": "Manhattan",
+  "F15": "Manhattan",
+  "F16": "Manhattan",
+  "F18": "Brooklyn",
+  "F20": "Brooklyn",
+  "F21": "Brooklyn",
+  "F22": "Brooklyn",
+  "F23": "Brooklyn",
+  "F24": "Brooklyn",
+  "F25": "Brooklyn",
+  "F26": "Brooklyn",
+  "F27": "Brooklyn",
+  "F29": "Brooklyn",
+  "F30": "Brooklyn",
+  "F31": "Brooklyn",
+  "F32": "Brooklyn",
+  "F33": "Brooklyn",
+  "F34": "Brooklyn",
+  "F35": "Brooklyn",
+  "F36": "Brooklyn",
+  "F38": "Brooklyn",
+  "F39": "Brooklyn",
+  "G05": "Queens",
+  "G06": "Queens",
+  "G07": "Queens",
+  "G08": "Queens",
+  "G09": "Queens",
+  "G10": "Queens",
+  "G11": "Queens",
+  "G12": "Queens",
+  "G13": "Queens",
+  "G14": "Queens",
+  "G15": "Queens",
+  "G16": "Queens",
+  "G18": "Queens",
+  "G19": "Queens",
+  "G20": "Queens",
+  "G21": "Queens",
+  "G22": "Queens",
+  "G24": "Queens",
+  "G26": "Brooklyn",
+  "G28": "Brooklyn",
+  "G29": "Brooklyn",
+  "G30": "Brooklyn",
+  "G31": "Brooklyn",
+  "G32": "Brooklyn",
+  "G33": "Brooklyn",
+  "G34": "Brooklyn",
+  "G35": "Brooklyn",
+  "G36": "Brooklyn",
+  "H01": "Queens",
+  "H02": "Queens",
+  "H03": "Queens",
+  "H04": "Queens",
+  "H06": "Queens",
+  "H07": "Queens",
+  "H08": "Queens",
+  "H09": "Queens",
+  "H10": "Queens",
+  "H11": "Queens",
+  "H12": "Queens",
+  "H13": "Queens",
+  "H14": "Queens",
+  "H15": "Queens",
+  "J12": "Queens",
+  "J13": "Queens",
+  "J14": "Queens",
+  "J15": "Queens",
+  "J16": "Queens",
+  "J17": "Queens",
+  "J19": "Brooklyn",
+  "J20": "Brooklyn",
+  "J21": "Brooklyn",
+  "J22": "Brooklyn",
+  "J23": "Brooklyn",
+  "J24": "Brooklyn",
+  "J27": "Brooklyn",
+  "J28": "Brooklyn",
+  "J29": "Brooklyn",
+  "J30": "Brooklyn",
+  "J31": "Brooklyn",
+  "L01": "Manhattan",
+  "L02": "Manhattan",
+  "L03": "Manhattan",
+  "L05": "Manhattan",
+  "L06": "Manhattan",
+  "L08": "Brooklyn",
+  "L10": "Brooklyn",
+  "L11": "Brooklyn",
+  "L12": "Brooklyn",
+  "L13": "Brooklyn",
+  "L14": "Brooklyn",
+  "L15": "Brooklyn",
+  "L16": "Brooklyn",
+  "L17": "Brooklyn",
+  "L19": "Queens",
+  "L20": "Brooklyn",
+  "L21": "Brooklyn",
+  "L22": "Brooklyn",
+  "L24": "Brooklyn",
+  "L25": "Brooklyn",
+  "L26": "Brooklyn",
+  "L27": "Brooklyn",
+  "L28": "Brooklyn",
+  "L29": "Brooklyn",
+  "M01": "Queens",
+  "M04": "Queens",
+  "M05": "Queens",
+  "M06": "Queens",
+  "M08": "Brooklyn",
+  "M09": "Brooklyn",
+  "M10": "Brooklyn",
+  "M11": "Brooklyn",
+  "M12": "Brooklyn",
+  "M13": "Brooklyn",
+  "M14": "Brooklyn",
+  "M16": "Brooklyn",
+  "M18": "Manhattan",
+  "M19": "Manhattan",
+  "M20": "Manhattan",
+  "M21": "Manhattan",
+  "M22": "Manhattan",
+  "M23": "Manhattan",
+  "N02": "Brooklyn",
+  "N03": "Brooklyn",
+  "N04": "Brooklyn",
+  "N05": "Brooklyn",
+  "N06": "Brooklyn",
+  "N07": "Brooklyn",
+  "N08": "Brooklyn",
+  "N09": "Brooklyn",
+  "N10": "Brooklyn",
+  "Q01": "Manhattan",
+  "Q03": "Manhattan",
+  "Q04": "Manhattan",
+  "Q05": "Manhattan",
+  "R01": "Queens",
+  "R03": "Queens",
+  "R04": "Queens",
+  "R05": "Queens",
+  "R06": "Queens",
+  "R08": "Queens",
+  "R09": "Queens",
+  "R11": "Manhattan",
+  "R13": "Manhattan",
+  "R14": "Manhattan",
+  "R15": "Manhattan",
+  "R16": "Manhattan",
+  "R17": "Manhattan",
+  "R18": "Manhattan",
+  "R19": "Manhattan",
+  "R20": "Manhattan",
+  "R21": "Manhattan",
+  "R22": "Manhattan",
+  "R23": "Manhattan",
+  "R24": "Manhattan",
+  "R25": "Manhattan",
+  "R26": "Manhattan",
+  "R27": "Manhattan",
+  "R28": "Brooklyn",
+  "R29": "Brooklyn",
+  "R30": "Brooklyn",
+  "R31": "Brooklyn",
+  "R32": "Brooklyn",
+  "R33": "Brooklyn",
+  "R34": "Brooklyn",
+  "R35": "Brooklyn",
+  "R36": "Brooklyn",
+  "R39": "Brooklyn",
+  "R40": "Brooklyn",
+  "R41": "Brooklyn",
+  "R42": "Brooklyn",
+  "R43": "Brooklyn",
+  "R44": "Brooklyn",
+  "R45": "Brooklyn",
+  "S01": "Brooklyn",
+  "S03": "Brooklyn",
+  "S04": "Brooklyn",
+  "S09": "Staten Island",
+  "S11": "Staten Island",
+  "S13": "Staten Island",
+  "S14": "Staten Island",
+  "S15": "Staten Island",
+  "S16": "Staten Island",
+  "S17": "Staten Island",
+  "S18": "Staten Island",
+  "S19": "Staten Island",
+  "S20": "Staten Island",
+  "S21": "Staten Island",
+  "S22": "Staten Island",
+  "S23": "Staten Island",
+  "S24": "Staten Island",
+  "S25": "Staten Island",
+  "S26": "Staten Island",
+  "S27": "Staten Island",
+  "S28": "Staten Island",
+  "S29": "Staten Island",
+  "S30": "Staten Island",
+  "S31": "Staten Island"
+ }
+}

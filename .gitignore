@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.pytest_cache/
+rust/target/
+node_modules/
+typescript/dist/

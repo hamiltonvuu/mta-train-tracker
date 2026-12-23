@@ -1,0 +1,27 @@
+{
+  "about": "The only trains the servers see. Each stop is [stop ID, arrival, departure], in seconds from the start of the test run.",
+  "feeds": {
+    "gtfs-nqrw": [
+      {"route": "N", "stops": [["R09S", 600], ["R16S", 1200], ["D43S", 3000]]},
+      {"route": "W", "stops": [["R09S", 300], ["R27S", 1500]]},
+      {"route": "N", "stops": [["R09N", 360], ["R01N", 900]]},
+      {"route": "W", "stops": [["R09S", -30], ["R27S", 1000]]},
+      {"route": "N", "stops": [["R16N", 400], ["R09N", 500]]},
+      {"route": "R", "stops": [["R09N", 600], ["R01N", 900]]},
+      {"route": "R", "stops": [["G21S", null, 700], ["R36S", 2000]]}
+    ],
+    "gtfs": [
+      {"route": "7X", "stops": [["718S", 420], ["726S", 1300]]},
+      {"route": "7", "stops": [["718N", null, 840], ["701N", 1400]]},
+      {"route": "1", "stops": [["127S", 480], ["142S", 900]]}
+    ],
+    "gtfs-ace": [
+      {"route": "??", "stops": [["G21N", 200], ["ZZZN", 900]]}
+    ],
+    "gtfs-bdfm": [
+      {"route": "F", "stops": [["G21N", 240], ["F01N", 1000]]},
+      {"route": "FX", "stops": [["G21S", 660], ["B06S", 900], ["D43S", 2500]]}
+    ],
+    "gtfs-g": [], "gtfs-jz": [], "gtfs-l": [], "gtfs-si": []
+  }
+}
