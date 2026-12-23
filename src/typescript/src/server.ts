@@ -1,138 +1,120 @@
-// The HTTP API over the train cache. Mirrors server.py.
+// The HTTP API: POST /search-arrivals, plus GET /status for the sign's debug page.
+// Mirrors server.py.
 
-import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import express, { type ErrorRequestHandler, type Response } from "express";
+import { z } from "zod";
 
-import { type Arrival, type Query, search } from "./arrivals.js";
-import type { TrainCache } from "./cache.js";
+import { type Query, search } from "./arrivals.js";
+import type { Stats, TrainCache } from "./cache.js";
 import { newYorkIso } from "./time.js";
-import { BOROUGH_NAMES, LINES, STATION_NAMES } from "./transit.js";
+import { type Borough, BOROUGH_NAMES, LINES, STATION_NAMES } from "./transit.js";
 
 const MAX_BODY = 10_000; // bytes; a real search is under 200
-const FIELDS = new Set(["station", "direction", "toward", "lines", "within_minutes"]);
 const NOT_READY = "still loading the first set of feeds";
 
-/** Reads and checks a request body. Throws with a message saying what is wrong. */
-function parseSearch(body: string): Query {
-  const value: unknown = JSON.parse(body);
-  if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    throw new Error("the body must be a JSON object");
-  }
-  // A misspelled filter would otherwise be ignored and return too many trains.
-  const unknown = Object.keys(value).filter((key) => !FIELDS.has(key));
-  if (unknown.length > 0) throw new Error(`unknown fields: ${unknown.join(", ")}`);
-  const { station, direction, toward, lines, within_minutes } = value as Record<string, unknown>;
-
-  const name = typeof station === "string" ? STATION_NAMES.get(station) : undefined;
-  if (name === undefined) throw new Error("missing or unknown station");
-  const query: Query = { station: name };
-
-  // null means the same as leaving the filter out.
-  if (direction != null) {
-    if (direction !== "N" && direction !== "S") throw new Error("unknown direction");
-    query.direction = direction;
-  }
-  if (toward != null) {
-    const borough = typeof toward === "string" ? BOROUGH_NAMES.get(toward) : undefined;
-    if (!borough) throw new Error("unknown borough");
-    query.toward = borough;
-  }
-  if (lines != null) {
-    if (!Array.isArray(lines) || !lines.every((l) => typeof l === "string" && LINES.has(l))) {
-      throw new Error("lines must be a list of known lines");
-    }
-    query.lines = lines as string[];
-  }
-  if (within_minutes != null) {
-    // JSON.parse turns 1e999 into Infinity.
-    if (typeof within_minutes !== "number" || !Number.isFinite(within_minutes)) {
-      throw new Error("within_minutes must be a number");
-    }
-    query.withinMinutes = within_minutes;
-  }
-  return query;
-}
-
-const serialize = (found: Arrival[]): string =>
-  JSON.stringify({
-    arrivals: found.map((a) => ({
-      train: a.train,
-      toward: a.toward,
-      destination: a.destination,
-      eta: newYorkIso(a.eta),
-    })),
+/** A name that must be a key of `names`; parsing gives back what it stands for. */
+const nameIn = <T>(names: Map<string, T>, what: string) =>
+  z.string().transform((name, context): T => {
+    const value = names.get(name);
+    if (value !== undefined) return value;
+    context.addIssue({ code: "custom", message: `unknown ${what}: ${name}` });
+    return z.NEVER;
   });
 
-function send(res: ServerResponse, status: number, data: string, timing?: string): void {
-  res.writeHead(status, {
-    "Content-Type": "application/json",
-    "Content-Length": Buffer.byteLength(data),
-    ...(timing && { "Server-Timing": timing }),
+// The body of POST /search-arrivals. "nullish" means it may be left out or be null.
+// Strict, because a misspelled filter would otherwise be ignored and return too many trains.
+// Parsing it produces a Query, so the compiler checks the two still match.
+const SearchBody = z
+  .strictObject({
+    station: nameIn<string>(STATION_NAMES, "station"),
+    direction: z.enum(["N", "S"]).nullish(),
+    toward: nameIn<Borough>(BOROUGH_NAMES, "borough").nullish(),
+    lines: z.array(z.string().refine((line) => LINES.has(line), "unknown line")).nullish(),
+    within_minutes: z.number().nullish(), // Zod rejects infinity
+  })
+  .transform((body): Query => ({
+    station: body.station,
+    direction: body.direction ?? undefined,
+    toward: body.toward ?? undefined,
+    lines: body.lines ?? undefined,
+    withinMinutes: body.within_minutes ?? undefined,
+  }));
+
+// The replies, as they appear in JSON.
+interface ArrivalsReply {
+  arrivals: { train: string; toward: Borough | null; destination: string; eta: string }[];
+}
+type StatusReply = Stats & { next_refresh_in: number; refresh_seconds: number };
+type Reply = ArrivalsReply | StatusReply | { error: string };
+
+// Written with end(), because Express's json() would add "; charset=utf-8" to the type.
+const reply = (res: Response, status: number, body: Reply): void => {
+  res.status(status).setHeader("Content-Type", "application/json");
+  res.end(JSON.stringify(body));
+};
+
+const fail = (res: Response, status: number, error: string): void => reply(res, status, { error });
+
+export function makeApp(cache: TrainCache): express.Express {
+  const app = express();
+  app.enable("case sensitive routing");
+  app.enable("strict routing");
+
+  // Take the body as text, so that parsing it is part of the timed lookup.
+  const textBody = express.text({ type: () => true, limit: MAX_BODY });
+
+  app.post("/search-arrivals", textBody, (req, res) => {
+    const snapshot = cache.current;
+    if (!snapshot) return fail(res, 503, NOT_READY);
+
+    const start = performance.now();
+    let json: unknown;
+    try {
+      json = JSON.parse(typeof req.body === "string" ? req.body : "");
+    } catch {
+      return fail(res, 400, "the body must be JSON");
+    }
+    const query = SearchBody.safeParse(json);
+    if (!query.success) return fail(res, 400, z.prettifyError(query.error));
+    const found = search(snapshot.index, query.data, Date.now() / 1000);
+    const lookedUp = performance.now();
+
+    const data = JSON.stringify({
+      arrivals: found.map((a) => ({
+        train: a.train,
+        toward: a.toward,
+        destination: a.destination,
+        eta: newYorkIso(a.eta),
+      })),
+    } satisfies ArrivalsReply);
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader(
+      "Server-Timing",
+      `lookup;dur=${(lookedUp - start).toFixed(4)}, ` +
+        `serialize;dur=${(performance.now() - lookedUp).toFixed(4)}`,
+    );
+    res.end(data);
   });
-  res.end(data);
-}
 
-const fail = (res: ServerResponse, status: number, message: string): void =>
-  send(res, status, JSON.stringify({ error: message }));
-
-/** The whole body, or null if it is too big. The rest is still read, so the reply arrives. */
-async function readBody(req: IncomingMessage): Promise<string | null> {
-  const chunks: Buffer[] = [];
-  let length = 0;
-  for await (const chunk of req as AsyncIterable<Buffer>) {
-    length += chunk.length;
-    if (length <= MAX_BODY) chunks.push(chunk);
-  }
-  return length > MAX_BODY ? null : Buffer.concat(chunks).toString("utf8");
-}
-
-async function handle(cache: TrainCache, req: IncomingMessage, res: ServerResponse): Promise<void> {
-  const path = (req.url ?? "").split("?")[0];
-  const body = await readBody(req);
-  if (body === null) return fail(res, 400, `send a JSON body of at most ${MAX_BODY} bytes`);
-
-  if (path === "/search-arrivals" && req.method !== "POST") {
-    return fail(res, 405, "use POST with a JSON body");
-  }
-  const searching = path === "/search-arrivals";
-  if (!searching && !(path === "/status" && req.method === "GET")) {
-    return fail(res, 404, "try POST /search-arrivals or GET /status");
-  }
-  const snapshot = cache.current;
-  if (!snapshot) return fail(res, 503, NOT_READY);
-
-  if (!searching) {
-    const status = {
+  app.get("/status", (_req, res) => {
+    const snapshot = cache.current;
+    if (!snapshot) return fail(res, 503, NOT_READY);
+    reply(res, 200, {
       ...snapshot.stats,
       next_refresh_in: Math.max(0, snapshot.nextAt - performance.now()) / 1000,
       refresh_seconds: cache.refreshSeconds,
-    };
-    return send(res, 200, JSON.stringify(status));
-  }
-
-  const start = performance.now();
-  let query: Query;
-  try {
-    query = parseSearch(body);
-  } catch (e) {
-    return fail(res, 400, (e as Error).message);
-  }
-  const found = search(snapshot.index, query, Date.now() / 1000);
-  const lookedUp = performance.now();
-  const data = serialize(found);
-  const timing =
-    `lookup;dur=${(lookedUp - start).toFixed(4)}, ` +
-    `serialize;dur=${(performance.now() - lookedUp).toFixed(4)}`;
-  send(res, 200, data, timing);
-}
-
-export function makeServer(cache: TrainCache): Server {
-  const server = createServer((req, res) => {
-    handle(cache, req, res).catch((e) => {
-      console.error(e);
-      res.destroy();
     });
   });
-  // Node drops idle connections after 5s; the sign asks every 30s.
-  server.keepAliveTimeout = 65_000;
-  return server;
+
+  app.all("/search-arrivals", (_req, res) => fail(res, 405, "use POST with a JSON body"));
+  app.use((_req, res) => fail(res, 404, "try POST /search-arrivals or GET /status"));
+
+  // Reached when reading a body fails, for instance because it is too big.
+  const onError: ErrorRequestHandler = (error, _req, res, _next) => {
+    if (!error.status) console.error(error);
+    fail(res, error.status ? 400 : 500, `could not read the body: ${error.message}`);
+  };
+  app.use(onError);
+
+  return app;
 }

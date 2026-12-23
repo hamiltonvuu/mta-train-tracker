@@ -7,10 +7,12 @@
 import argparse
 import logging
 
+import uvicorn
+
 from mta_train_tracker.cache import REFRESH_SECONDS, TrainCache
 from mta_train_tracker.gateways.fixtures import FixtureGateway
 from mta_train_tracker.gateways.mta import MTA_URL, MtaGateway
-from mta_train_tracker.server import PORT, make_server
+from mta_train_tracker.server import PORT, make_app
 
 
 def main() -> None:
@@ -26,13 +28,10 @@ def main() -> None:
 
     gateway = FixtureGateway(args.fixtures, args.fixture_start) if args.fixtures else MtaGateway(args.feeds)
     cache = TrainCache(gateway, args.refresh)
-    server = make_server(cache, args.host, args.port)  # first, so a taken port fails right away
     cache.start()
     logging.getLogger("server").info("serving on http://%s:%d", args.host, args.port)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    # Keep idle connections for longer than the sign's 30s between queries.
+    uvicorn.run(make_app(cache), host=args.host, port=args.port, log_level="warning", timeout_keep_alive=65)
 
 
 if __name__ == "__main__":

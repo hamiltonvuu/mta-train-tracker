@@ -47,35 +47,69 @@ pub const FEEDS: [(&str, &str); 8] = [
     ("SI", "gtfs-si"),
 ];
 
-/// Every route ID the feeds use for a line, express variants included.
-pub fn route_ids(line: &str) -> Option<&'static [&'static str]> {
-    Some(match line {
-        "ONE" => &["1"],
-        "TWO" => &["2"],
-        "THREE" => &["3"],
-        "FOUR" => &["4"],
-        "FIVE" => &["5", "5X"],
-        "SIX" => &["6", "6X"],
-        "SEVEN" => &["7", "7X"],
-        "SHUTTLE_42_ST" => &["GS", "S"],
-        "A" => &["A"],
-        "C" => &["C"],
-        "E" => &["E"],
-        "SHUTTLE_ROCKAWAY" => &["H"],
-        "B" => &["B"],
-        "D" => &["D"],
-        "F" => &["F", "FX"],
-        "M" => &["M"],
-        "SHUTTLE_FRANKLIN" => &["FS"],
-        "G" => &["G"],
-        "J" => &["J"],
-        "Z" => &["Z"],
-        "N" => &["N"],
-        "Q" => &["Q"],
-        "R" => &["R"],
-        "W" => &["W"],
-        "L" => &["L"],
-        "STATEN_ISLAND" => &["SI"],
-        _ => return None,
-    })
+/// A line, parsed from names such as "SEVEN" or "SHUTTLE_42_ST".
+#[derive(Clone, Copy, Deserialize, Debug)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum Line {
+    One,
+    Two,
+    Three,
+    Four,
+    Five,
+    Six,
+    Seven,
+    #[serde(rename = "SHUTTLE_42_ST")]
+    Shuttle42St,
+    A,
+    C,
+    E,
+    ShuttleRockaway,
+    B,
+    D,
+    F,
+    M,
+    ShuttleFranklin,
+    G,
+    J,
+    Z,
+    N,
+    Q,
+    R,
+    W,
+    L,
+    StatenIsland,
+}
+
+impl Line {
+    /// Every route ID the feeds use for this line, express variants included.
+    pub fn route_ids(self) -> &'static [&'static str] {
+        match self {
+            Line::One => &["1"],
+            Line::Two => &["2"],
+            Line::Three => &["3"],
+            Line::Four => &["4"],
+            Line::Five => &["5", "5X"],
+            Line::Six => &["6", "6X"],
+            Line::Seven => &["7", "7X"],
+            Line::Shuttle42St => &["GS", "S"],
+            Line::A => &["A"],
+            Line::C => &["C"],
+            Line::E => &["E"],
+            Line::ShuttleRockaway => &["H"],
+            Line::B => &["B"],
+            Line::D => &["D"],
+            Line::F => &["F", "FX"],
+            Line::M => &["M"],
+            Line::ShuttleFranklin => &["FS"],
+            Line::G => &["G"],
+            Line::J => &["J"],
+            Line::Z => &["Z"],
+            Line::N => &["N"],
+            Line::Q => &["Q"],
+            Line::R => &["R"],
+            Line::W => &["W"],
+            Line::L => &["L"],
+            Line::StatenIsland => &["SI"],
+        }
+    }
 }

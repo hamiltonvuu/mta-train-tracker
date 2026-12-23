@@ -6,7 +6,8 @@ use std::sync::Arc;
 use chrono::{DateTime, TimeZone};
 use chrono_tz::{America::New_York, Tz};
 
-use crate::lines::{Borough, Direction, route_ids};
+use crate::lines::{Borough, Direction, Line};
+use crate::station::Station;
 use crate::stations::STATIONS;
 use crate::trips::{Stop, Trip};
 
@@ -31,16 +32,14 @@ pub struct Entry {
 /// Each station's trains in each direction, soonest first.
 /// foldhash is much faster than the standard hasher, which guards against hostile keys
 /// that we don't have here.
-pub type Index = HashMap<(&'static str, Direction), Vec<Entry>, foldhash::fast::RandomState>;
+pub type Index = HashMap<(Station, Direction), Vec<Entry>, foldhash::fast::RandomState>;
 
 /// One search. None in a filter means everything.
-#[derive(Default)]
 pub struct Query {
-    /// A main station name.
-    pub station: &'static str,
+    pub station: Station,
     pub direction: Option<Direction>,
     pub toward: Option<Borough>,
-    pub lines: Option<Vec<String>>,
+    pub lines: Option<Vec<Line>>,
     pub within_minutes: Option<f64>,
 }
 
@@ -71,7 +70,7 @@ fn towards(stops: &[Stop]) -> Vec<Option<Borough>> {
 /// Regroup trains, each with its stops, into stations, each with its trains.
 pub fn build_index<'a>(trips: impl IntoIterator<Item = &'a Trip>) -> Index {
     let mut index = Index::default();
-    let station_of = |stop_id: &str| STATIONS.by_stop.get(parent(stop_id)).map(String::as_str);
+    let station_of = |stop_id: &str| STATIONS.by_stop.get(parent(stop_id)).copied();
     for trip in trips {
         let Some(last) = trip.stops.last() else {
             continue;
@@ -84,7 +83,7 @@ pub fn build_index<'a>(trips: impl IntoIterator<Item = &'a Trip>) -> Index {
         let train: Arc<str> = Arc::from(trip.route.as_str());
         let destination: Arc<str> = Arc::from(destination.as_str());
         // Nobody can board where a train ends, so its last station never lists it.
-        let mut seen: HashSet<&str> = station_of(&last.stop_id).into_iter().collect();
+        let mut seen: HashSet<Station> = station_of(&last.stop_id).into_iter().collect();
         for (stop, toward) in trip.stops.iter().zip(towards(&trip.stops)) {
             let Some(station) = station_of(&stop.stop_id) else {
                 continue;
@@ -116,8 +115,7 @@ pub fn search(index: &Index, query: &Query, now: f64) -> Vec<Arrival> {
     let routes: Option<HashSet<&str>> = query.lines.as_ref().map(|lines| {
         lines
             .iter()
-            .filter_map(|line| route_ids(line))
-            .flatten()
+            .flat_map(|line| line.route_ids())
             .copied()
             .collect()
     });
@@ -158,9 +156,23 @@ pub fn search(index: &Index, query: &Query, now: f64) -> Vec<Arrival> {
         .collect()
 }
 
+impl Query {
+    /// Every train at a station.
+    #[cfg(test)]
+    pub fn new(station: Station) -> Query {
+        Query {
+            station,
+            direction: None,
+            toward: None,
+            lines: None,
+            within_minutes: None,
+        }
+    }
+}
+
 /// How many stations and arrivals an index holds.
 pub fn size(index: &Index) -> (usize, usize) {
-    let stations: HashSet<&str> = index.keys().map(|&(station, _)| station).collect();
+    let stations: HashSet<Station> = index.keys().map(|&(station, _)| station).collect();
     (stations.len(), index.values().map(Vec::len).sum())
 }
 
@@ -195,46 +207,31 @@ mod tests {
             trip("7X", &[("718S", 400), ("726S", 1300)]),
         ];
         let index = build_index(&trips);
+        let all = || Query::new(Station::QueensboroPlaza);
         let trains = |query: Query| -> Vec<String> {
-            let query = Query {
-                station: "QUEENSBORO_PLAZA",
-                ..query
-            };
             search(&index, &query, NOW as f64)
                 .into_iter()
                 .map(|a| a.train.to_string())
                 .collect()
         };
 
-        assert_eq!(trains(Query::default()), ["N", "W", "7X", "N"]);
+        assert_eq!(trains(all()), ["N", "W", "7X", "N"]);
         let north = Some(Direction::North);
         assert_eq!(
             trains(Query {
                 direction: north,
-                ..Default::default()
+                ..all()
             }),
             ["N"]
         );
         let toward = Some(Borough::Manhattan);
-        assert_eq!(
-            trains(Query {
-                toward,
-                ..Default::default()
-            }),
-            ["W", "7X", "N"]
-        );
-        let lines = Some(vec!["SEVEN".to_string()]);
-        assert_eq!(
-            trains(Query {
-                lines,
-                ..Default::default()
-            }),
-            ["7X"]
-        );
+        assert_eq!(trains(Query { toward, ..all() }), ["W", "7X", "N"]);
+        let lines = Some(vec![Line::Seven]);
+        assert_eq!(trains(Query { lines, ..all() }), ["7X"]);
         assert!(
             trains(Query {
                 lines: Some(vec![]),
-                ..Default::default()
+                ..all()
             })
             .is_empty()
         );
@@ -242,7 +239,7 @@ mod tests {
         assert_eq!(
             trains(Query {
                 within_minutes,
-                ..Default::default()
+                ..all()
             }),
             ["N", "W"]
         );

@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 import { TrainCache } from "./cache.js";
 import { FixtureGateway } from "./gateways/fixtures.js";
 import { MtaGateway, MTA_URL } from "./gateways/mta.js";
-import { makeServer } from "./server.js";
+import { makeApp } from "./server.js";
 
 const { values } = parseArgs({
   options: {
@@ -27,7 +27,10 @@ const gateway = values.fixtures
   : new MtaGateway(values.feeds);
 const cache = new TrainCache(gateway, Number(values.refresh));
 
-makeServer(cache).listen(Number(values.port), values.host, () => {
+const server = makeApp(cache).listen(Number(values.port), values.host, (error) => {
+  if (error) throw error; // for instance, the port is taken
   console.log(`serving on http://${values.host}:${values.port}`);
   void cache.runForever();
 });
+// Node drops idle connections after 5s; the sign asks every 30s.
+server.keepAliveTimeout = 65_000;

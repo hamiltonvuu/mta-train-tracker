@@ -1,4 +1,3 @@
-import threading
 from collections.abc import Iterable, Iterator
 
 import pytest
@@ -9,9 +8,9 @@ from mta_train_tracker.arrivals import upcoming
 from mta_train_tracker.cache import TrainCache
 from mta_train_tracker.gateways.train_server import TrainClient
 from mta_train_tracker.lines import Borough, Direction, Feed, Line
-from mta_train_tracker.server import make_server
 from mta_train_tracker.stations import Station
 from mta_train_tracker.trips import FeedResult
+from serving import serving
 from test_arrivals import message, trip, trips
 
 QBP = Station.QUEENSBORO_PLAZA
@@ -57,11 +56,8 @@ def loaded(feeds: Feeds) -> TrainCache:
 
 @pytest.fixture
 def client(loaded: TrainCache) -> Iterator[TrainClient]:
-    server = make_server(loaded, port=0)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    yield TrainClient(f"http://127.0.0.1:{server.server_port}")
-    server.shutdown()
-    server.server_close()
+    with serving(loaded) as url:
+        yield TrainClient(url)
 
 
 def test_lookup_by_station_direction_line_and_time(loaded: TrainCache) -> None:
@@ -137,9 +133,6 @@ def test_a_rejected_request_does_not_break_the_connection(client: TrainClient) -
 
 
 def test_server_says_when_it_is_not_ready() -> None:
-    server = make_server(TrainCache(Feeds()), port=0)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    with pytest.raises(requests.HTTPError, match="503"):
-        TrainClient(f"http://127.0.0.1:{server.server_port}").status()
-    server.shutdown()
-    server.server_close()
+    with serving(TrainCache(Feeds())) as url:
+        with pytest.raises(requests.HTTPError, match="503"):
+            TrainClient(url).status()

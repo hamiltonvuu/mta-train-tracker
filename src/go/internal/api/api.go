@@ -18,13 +18,56 @@ const maxBody = 10_000 // bytes; a real search is under 200
 
 var fieldNames = []string{"station", "direction", "toward", "lines", "within_minutes"}
 
+// These types check themselves as they are decoded, through UnmarshalText, so an
+// unknown name is refused before any of our code sees it.
+type (
+	stationName   string // the station's main name
+	directionName transit.Direction
+	boroughName   transit.Borough
+	lineName      string
+)
+
+func (s *stationName) UnmarshalText(text []byte) error {
+	name, ok := transit.Data.Names[string(text)]
+	if !ok {
+		return fmt.Errorf("unknown station: %s", text)
+	}
+	*s = stationName(name)
+	return nil
+}
+
+func (d *directionName) UnmarshalText(text []byte) error {
+	*d = directionName(text)
+	if d := transit.Direction(text); d != transit.North && d != transit.South {
+		return fmt.Errorf("unknown direction: %s", text)
+	}
+	return nil
+}
+
+func (b *boroughName) UnmarshalText(text []byte) error {
+	borough, ok := transit.BoroughNames[string(text)]
+	if !ok {
+		return fmt.Errorf("unknown borough: %s", text)
+	}
+	*b = boroughName(borough)
+	return nil
+}
+
+func (l *lineName) UnmarshalText(text []byte) error {
+	if _, ok := transit.Lines[string(text)]; !ok {
+		return fmt.Errorf("unknown line: %s", text)
+	}
+	*l = lineName(text)
+	return nil
+}
+
 // The body of POST /search-arrivals. A nil pointer or slice means the field was left out.
 type searchRequest struct {
-	Station       *string  `json:"station"`
-	Direction     *string  `json:"direction"`
-	Toward        *string  `json:"toward"`
-	Lines         []string `json:"lines"`
-	WithinMinutes *float64 `json:"within_minutes"`
+	Station       *stationName   `json:"station"`
+	Direction     *directionName `json:"direction"`
+	Toward        *boroughName   `json:"toward"`
+	Lines         []lineName     `json:"lines"`
+	WithinMinutes *float64       `json:"within_minutes"`
 }
 
 type arrivalJSON struct {
@@ -55,37 +98,36 @@ func parseSearch(body []byte) (arrivals.Query, error) {
 			return query, fmt.Errorf("unknown field: %s", name)
 		}
 	}
-	if err := json.Unmarshal(body, &request); err != nil {
+	// Decode from the map, which keeps only the last of a repeated field, so that only
+	// that one is checked, as in the other servers.
+	last, err := json.Marshal(fields)
+	if err != nil {
+		return query, err
+	}
+	if err := json.Unmarshal(last, &request); err != nil {
 		return query, err
 	}
 
 	if request.Station == nil {
 		return query, errors.New("station is required")
 	}
-	station, ok := transit.Data.Names[*request.Station]
-	if !ok {
-		return query, fmt.Errorf("unknown station: %s", *request.Station)
-	}
-	query.Station = station
+	query.Station = string(*request.Station)
 	query.WithinMinutes = request.WithinMinutes
-
 	if request.Direction != nil {
 		query.Direction = transit.Direction(*request.Direction)
-		if query.Direction != transit.North && query.Direction != transit.South {
-			return query, fmt.Errorf("unknown direction: %s", *request.Direction)
-		}
 	}
 	if request.Toward != nil {
-		if query.Toward, ok = transit.BoroughNames[*request.Toward]; !ok {
-			return query, fmt.Errorf("unknown borough: %s", *request.Toward)
+		query.Toward = transit.Borough(*request.Toward)
+	}
+	if request.Lines != nil {
+		query.Lines = []string{}
+		for _, line := range request.Lines {
+			if line == "" { // a null in the list, which skips UnmarshalText
+				return query, errors.New("unknown line: null")
+			}
+			query.Lines = append(query.Lines, string(line))
 		}
 	}
-	for _, line := range request.Lines {
-		if _, ok := transit.Lines[line]; !ok {
-			return query, fmt.Errorf("unknown line: %s", line)
-		}
-	}
-	query.Lines = request.Lines
 	return query, nil
 }
 

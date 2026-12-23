@@ -15,22 +15,40 @@ use serde_json::json;
 
 use crate::arrivals::{Arrival, Query, search};
 use crate::cache::{Cache, Stats, milliseconds};
-use crate::lines::{Borough, Direction, route_ids};
-use crate::stations::STATIONS;
+use crate::lines::{Borough, Direction, Line};
+use crate::station::Station;
 
 /// Bytes; a real search is under 200.
 const MAX_BODY: usize = 10_000;
 const NOT_READY: &str = "still loading the first set of feeds";
+
+// The field types check themselves as serde decodes them, so an unknown name is
+// refused before any of our code sees it.
+
+/// Searches name boroughs "MANHATTAN", but replies say "Manhattan".
+#[derive(Deserialize)]
+#[serde(try_from = "String")]
+struct BoroughName(Borough);
+
+impl TryFrom<String> for BoroughName {
+    type Error = String;
+    fn try_from(name: String) -> Result<Self, String> {
+        let borough = Borough::from_name(&name);
+        borough
+            .map(BoroughName)
+            .ok_or_else(|| format!("unknown borough: {name}"))
+    }
+}
 
 /// The body of POST /search-arrivals.
 /// A misspelled filter would otherwise be ignored and return too many trains.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct SearchRequest {
-    station: String,
+    station: Station,
     direction: Option<Direction>,
-    toward: Option<String>,
-    lines: Option<Vec<String>>,
+    toward: Option<BoroughName>,
+    lines: Option<Vec<Line>>,
     within_minutes: Option<f64>,
 }
 
@@ -62,27 +80,19 @@ fn parse_search(body: &[u8]) -> Result<Query, String> {
     if !value.is_object() {
         return Err("the body must be a JSON object".to_string());
     }
-    let request = SearchRequest::deserialize(value).map_err(|e| e.to_string())?;
-    let station = STATIONS
-        .names
-        .get(&request.station)
-        .ok_or_else(|| format!("unknown station: {}", request.station))?;
-    let toward = request
-        .toward
-        .map(|name| Borough::from_name(&name).ok_or_else(|| format!("unknown borough: {name}")))
-        .transpose()?;
-    if let Some(line) = request
-        .lines
-        .iter()
-        .flatten()
-        .find(|line| route_ids(line).is_none())
-    {
-        return Err(format!("unknown line: {line}"));
-    }
+    // Serde lists every possible value after an unknown one: hundreds, for stations.
+    let request = SearchRequest::deserialize(value).map_err(|e| {
+        let message = e.to_string();
+        message
+            .split(", expected")
+            .next()
+            .unwrap_or(&message)
+            .to_string()
+    })?;
     Ok(Query {
-        station,
+        station: request.station,
         direction: request.direction,
-        toward,
+        toward: request.toward.map(|b| b.0),
         lines: request.lines,
         within_minutes: request.within_minutes,
     })

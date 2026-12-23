@@ -8,6 +8,7 @@ mod cache;
 mod gateways;
 mod lines;
 mod server;
+mod station;
 mod stations;
 mod trips;
 
