@@ -21,7 +21,7 @@ RING = 13  # odd, like the 5x7 letters, so they centre exactly
 # 1 blank, ring, 3 blank, ring, 4 for the divider, ring, 3 blank, ring, 1 blank = 64
 ROW_TOPS = (1, 17, 34, 50)
 DIVIDER_Y = 31  # two rows tall, so it sits exactly in the middle
-RING_CUT = 4  # how much of each corner the octagon loses
+RING_CUT = 3  # how much of each corner the octagon loses
 
 
 @dataclass(frozen=True)

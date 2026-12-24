@@ -1,0 +1,16 @@
+[project]
+name = "mta-sign-client"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "pillow>=13.0.0",
+    "requests>=2.34.2",
+    "rgbmatrixemulator>=0.20.0",
+]
+
+[project.optional-dependencies]
+# The real LED panel. Builds from source, on the Pi only: uv sync --extra panel
+panel = ["rgbmatrix; sys_platform == 'linux'"]
+
+[tool.uv.sources]
+rgbmatrix = { git = "https://github.com/hzeller/rpi-rgb-led-matrix" }
