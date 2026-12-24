@@ -1,9 +1,10 @@
-# Build from src/, because build.rs reads ../proto:
+# Build from src/, because the build reads ../proto and ../database:
 #   docker build -f rust/Dockerfile -t mta-server .
 FROM rust:1-bookworm AS build
 RUN apt-get update && apt-get install -y --no-install-recommends protobuf-compiler
 WORKDIR /src
 COPY proto proto
+COPY database database
 COPY rust rust
 RUN cargo build --release --locked --manifest-path rust/Cargo.toml
 

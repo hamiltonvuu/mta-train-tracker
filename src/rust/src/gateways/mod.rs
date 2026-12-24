@@ -4,6 +4,7 @@
 mod decode;
 pub mod fixtures;
 pub mod mta;
+pub mod postgres;
 
 /// The types build.rs generated from gtfs-realtime.proto.
 #[allow(clippy::all, dead_code)] // generated, and we only use part of it

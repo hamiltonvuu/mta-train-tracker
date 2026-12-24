@@ -54,6 +54,11 @@ async fn fetch_one(client: reqwest::Client, name: &'static str, url: String) -> 
     .await
     .map_err(|e: reqwest::Error| e.to_string());
     let fetch = start.elapsed();
+    let ms = fetch.as_secs_f64() * 1000.0;
+    match &data {
+        Ok(d) => println!("mta GET {name}: {} bytes in {ms:.0}ms", d.len()),
+        Err(error) => eprintln!("mta GET {name}: failed after {ms:.0}ms: {error}"),
+    }
 
     let fetched = Instant::now();
     let bytes = data.as_ref().map_or(0, |d| d.len());

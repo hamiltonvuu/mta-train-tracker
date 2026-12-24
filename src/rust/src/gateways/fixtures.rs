@@ -30,6 +30,10 @@ impl FeedGateway for Fixtures {
                 let data = std::fs::read(self.dir.join(format!("{path}.pb")));
                 let fetch = began.elapsed();
                 let bytes = data.as_ref().map_or(0, Vec::len);
+                match &data {
+                    Ok(_) => println!("fixtures read {name}: {bytes} bytes"),
+                    Err(error) => eprintln!("fixtures read {name}: failed: {error}"),
+                }
                 let read = Instant::now();
                 let trips = data
                     .map_err(|e| e.to_string())

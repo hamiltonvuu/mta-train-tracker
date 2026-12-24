@@ -3,10 +3,13 @@
 //!     cargo run --release
 //!
 //! Set API_TOKEN to require `Authorization: Bearer <token>` on everything but /status.
+//! With DATABASE_URL set too, /configs saves boards in Postgres.
+//!
 //!     curl localhost:8902/search-arrivals -d '{"station": "QUEENS_PLAZA", "within_minutes": 10}'
 
 mod arrivals;
 mod cache;
+mod configs;
 mod gateways;
 mod lines;
 mod server;
@@ -23,6 +26,7 @@ use clap::Parser;
 
 use crate::gateways::fixtures::Fixtures;
 use crate::gateways::mta::{MTA_URL, Mta};
+use crate::gateways::postgres::Boards;
 
 #[derive(Parser)]
 struct Args {
@@ -71,6 +75,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // From the environment, not a flag, so it doesn't show in the process list.
     let token = std::env::var("API_TOKEN").ok().filter(|t| !t.is_empty());
     println!("auth: {}", if token.is_some() { "on" } else { "off" });
-    axum::serve(listener, server::router(cache, token)).await?;
+    // Holds the password, so it too comes from the environment and is never printed.
+    let boards = match std::env::var("DATABASE_URL").ok().filter(|u| !u.is_empty()) {
+        Some(url) => Some(Arc::new(Boards::new(&url)?)),
+        None => None,
+    };
+    let configs = token.is_some() && boards.is_some();
+    println!("configs: {}", if configs { "on" } else { "off" });
+    // Migrate now rather than on the first request. If it fails, that request retries.
+    if let Some(boards) = boards.clone() {
+        tokio::spawn(async move {
+            match boards.ready().await {
+                Ok(_) => println!("postgres: ready"),
+                Err(error) => eprintln!("postgres: not ready: {error}"),
+            }
+        });
+    }
+    axum::serve(listener, server::router(cache, token, boards)).await?;
     Ok(())
 }

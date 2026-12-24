@@ -16,11 +16,13 @@ use serde_json::json;
 
 use crate::arrivals::{Arrival, Query, search};
 use crate::cache::{Cache, Stats, milliseconds};
+use crate::configs;
+use crate::gateways::postgres::Boards;
 use crate::lines::{Borough, Direction, Line};
 use crate::station::Station;
 
 /// Bytes; a real search is under 200.
-const MAX_BODY: usize = 10_000;
+pub(crate) const MAX_BODY: usize = 10_000;
 const NOT_READY: &str = "still loading the first set of feeds";
 
 // The field types check themselves as serde decodes them, so an unknown name is
@@ -81,6 +83,11 @@ fn parse_search(body: &[u8]) -> Result<Query, String> {
     if !value.is_object() {
         return Err("the body must be a JSON object".to_string());
     }
+    check_search(value)
+}
+
+/// Checks one search, given as a JSON object.
+pub(crate) fn check_search(value: serde_json::Value) -> Result<Query, String> {
     // Serde lists every possible value after an unknown one: hundreds, for stations.
     let request = SearchRequest::deserialize(value).map_err(|e| {
         let message = e.to_string();
@@ -112,11 +119,11 @@ fn serialize(found: &[Arrival]) -> Vec<u8> {
     serde_json::to_vec(&SearchResponse { arrivals }).expect("these types always encode")
 }
 
-fn json_response(status: StatusCode, data: Vec<u8>) -> Response {
+pub(crate) fn json_response(status: StatusCode, data: Vec<u8>) -> Response {
     (status, [(header::CONTENT_TYPE, "application/json")], data).into_response()
 }
 
-fn fail(status: StatusCode, message: &str) -> Response {
+pub(crate) fn fail(status: StatusCode, message: &str) -> Response {
     json_response(status, json!({ "error": message }).to_string().into_bytes())
 }
 
@@ -202,13 +209,15 @@ async fn require_token(State(token): State<Arc<str>>, request: Request, next: Ne
     fail(StatusCode::UNAUTHORIZED, "missing or wrong bearer token")
 }
 
-/// With no token, anyone may call.
-pub fn router(cache: Arc<Cache>, token: Option<String>) -> Router {
+/// With no token, anyone may call, but /configs stays off: it can be written to.
+pub fn router(cache: Arc<Cache>, token: Option<String>, boards: Option<Arc<Boards>>) -> Router {
+    let boards = boards.filter(|_| token.is_some());
     let router = Router::new()
         .route("/search-arrivals", post(search_arrivals).fallback(use_post))
         .route("/status", get(status).fallback(not_found))
         .fallback(not_found)
-        .with_state(cache);
+        .with_state(cache)
+        .merge(configs::router(boards));
     match token {
         Some(token) => router.layer(middleware::from_fn_with_state(
             Arc::<str>::from(token),
@@ -230,7 +239,13 @@ mod tests {
             authorized(&headers, "secret")
         };
         assert!(with("Bearer secret"));
-        for wrong in ["Bearer secreT", "Bearer secret2", "Bearer ", "secret", "Basic secret"] {
+        for wrong in [
+            "Bearer secreT",
+            "Bearer secret2",
+            "Bearer ",
+            "secret",
+            "Basic secret",
+        ] {
             assert!(!with(wrong), "{wrong}");
         }
         assert!(!authorized(&HeaderMap::new(), "secret"));
