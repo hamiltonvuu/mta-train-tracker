@@ -1,4 +1,4 @@
-//! /configs: saved boards. Each slot is a search plus the rows it takes on the sign.
+//! /board-configs: saved boards. Each slot is a search plus the rows it takes on the sign.
 
 use std::sync::Arc;
 
@@ -59,12 +59,13 @@ impl IntoResponse for Error {
             Error::MethodNotAllowed => (
                 S::METHOD_NOT_ALLOWED,
                 "method_not_allowed",
-                "use GET or POST /configs, or GET, PUT, PATCH or DELETE /configs/{key}".into(),
+                "use GET or POST /board-configs, or GET, PUT, PATCH or DELETE /board-configs/{key}"
+                    .into(),
             ),
             Error::NotConfigured => (
                 S::SERVICE_UNAVAILABLE,
                 "not_configured",
-                "configs need DATABASE_URL and API_TOKEN".into(),
+                "board configs need DATABASE_URL and API_TOKEN".into(),
             ),
             Error::Database(error) => {
                 // Logged here; the caller isn't told the details.
@@ -249,7 +250,7 @@ async fn create(State(boards): State<Arc<Boards>>, body: Body) -> Result {
 
 async fn list(State(boards): State<Arc<Boards>>) -> Result {
     let all = boards.list().await?;
-    let data = serde_json::to_vec(&json!({ "configs": all })).expect("boards encode");
+    let data = serde_json::to_vec(&json!({ "board_configs": all })).expect("boards encode");
     Ok(json_response(StatusCode::OK, data))
 }
 
@@ -324,9 +325,12 @@ async fn not_configured() -> Error {
 pub fn router(boards: Option<Arc<Boards>>) -> Router {
     match boards {
         Some(boards) => Router::new()
-            .route("/configs", get(list).post(create).fallback(wrong_method))
             .route(
-                "/configs/{key}",
+                "/board-configs",
+                get(list).post(create).fallback(wrong_method),
+            )
+            .route(
+                "/board-configs/{key}",
                 get(read)
                     .put(replace)
                     .patch(change)
@@ -335,8 +339,8 @@ pub fn router(boards: Option<Arc<Boards>>) -> Router {
             )
             .with_state(boards),
         None => Router::new()
-            .route("/configs", any(not_configured))
-            .route("/configs/{key}", any(not_configured)),
+            .route("/board-configs", any(not_configured))
+            .route("/board-configs/{key}", any(not_configured)),
     }
 }
 

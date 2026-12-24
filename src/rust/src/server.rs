@@ -15,8 +15,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 use crate::arrivals::{Arrival, Query, search};
+use crate::board_configs;
 use crate::cache::{Cache, Stats, milliseconds};
-use crate::configs;
 use crate::gateways::postgres::Boards;
 use crate::lines::{Borough, Direction, Line};
 use crate::station::Station;
@@ -209,7 +209,7 @@ async fn require_token(State(token): State<Arc<str>>, request: Request, next: Ne
     fail(StatusCode::UNAUTHORIZED, "missing or wrong bearer token")
 }
 
-/// With no token, anyone may call, but /configs stays off: it can be written to.
+/// With no token, anyone may call, but /board-configs stays off: it can be written to.
 pub fn router(cache: Arc<Cache>, token: Option<String>, boards: Option<Arc<Boards>>) -> Router {
     let boards = boards.filter(|_| token.is_some());
     let router = Router::new()
@@ -217,7 +217,7 @@ pub fn router(cache: Arc<Cache>, token: Option<String>, boards: Option<Arc<Board
         .route("/status", get(status).fallback(not_found))
         .fallback(not_found)
         .with_state(cache)
-        .merge(configs::router(boards));
+        .merge(board_configs::router(boards));
     match token {
         Some(token) => router.layer(middleware::from_fn_with_state(
             Arc::<str>::from(token),

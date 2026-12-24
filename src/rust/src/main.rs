@@ -3,13 +3,13 @@
 //!     cargo run --release
 //!
 //! Set API_TOKEN to require `Authorization: Bearer <token>` on everything but /status.
-//! With DATABASE_URL set too, /configs saves boards in Postgres.
+//! With DATABASE_URL set too, /board-configs saves boards in Postgres.
 //!
 //!     curl localhost:8902/search-arrivals -d '{"station": "QUEENS_PLAZA", "within_minutes": 10}'
 
 mod arrivals;
+mod board_configs;
 mod cache;
-mod configs;
 mod gateways;
 mod lines;
 mod server;
@@ -80,8 +80,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(url) => Some(Arc::new(Boards::new(&url)?)),
         None => None,
     };
-    let configs = token.is_some() && boards.is_some();
-    println!("configs: {}", if configs { "on" } else { "off" });
+    let saving = token.is_some() && boards.is_some();
+    println!("board configs: {}", if saving { "on" } else { "off" });
     // Migrate now rather than on the first request. If it fails, that request retries.
     if let Some(boards) = boards.clone() {
         tokio::spawn(async move {
