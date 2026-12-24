@@ -59,7 +59,7 @@ impl IntoResponse for Error {
             Error::MethodNotAllowed => (
                 S::METHOD_NOT_ALLOWED,
                 "method_not_allowed",
-                "use GET or POST /board-configs, or GET, PUT, PATCH or DELETE /board-configs/{key}"
+                "use GET or POST /board-configs, or GET, PATCH or DELETE /board-configs/{key}"
                     .into(),
             ),
             Error::NotConfigured => (
@@ -92,8 +92,6 @@ struct Request {
     description: String,
     search_query: Value,
     search_query_version: Option<i16>,
-    /// The version being edited. Only for PUT.
-    version: Option<i32>,
 }
 
 /// The body of PATCH: only the fields to change.
@@ -116,7 +114,6 @@ fn merge(board: Board, changes: Changes) -> Request {
         search_query_version: changes
             .search_query_version
             .or(Some(board.search_query_version)),
-        version: Some(changes.version),
     }
 }
 
@@ -182,11 +179,11 @@ fn check_slots(mut query: Value) -> std::result::Result<Value, String> {
     Ok(query)
 }
 
-fn parse(body: &[u8]) -> std::result::Result<(Draft, Option<i32>), String> {
+fn parse(body: &[u8]) -> std::result::Result<Draft, String> {
     check(serde_json::from_slice(body).map_err(|e| e.to_string())?)
 }
 
-fn check(request: Request) -> std::result::Result<(Draft, Option<i32>), String> {
+fn check(request: Request) -> std::result::Result<Draft, String> {
     let name = request.name.trim().to_string();
     if !(1..=50).contains(&name.chars().count()) {
         return Err("name must be 1 to 50 characters".to_string());
@@ -208,7 +205,7 @@ fn check(request: Request) -> std::result::Result<(Draft, Option<i32>), String> 
         search_query: check_slots(request.search_query)?,
         search_query_version: version,
     };
-    Ok((draft, request.version))
+    Ok(draft)
 }
 
 async fn bytes(body: Body) -> Result<Vec<u8>> {
@@ -216,10 +213,6 @@ async fn bytes(body: Body) -> Result<Vec<u8>> {
         .await
         .map_err(|_| Error::TooLarge)?;
     Ok(body.to_vec())
-}
-
-async fn read_body(body: Body) -> Result<(Draft, Option<i32>)> {
-    parse(&bytes(body).await?).map_err(Error::Invalid)
 }
 
 /// A key that isn't a UUID can't be anyone's.
@@ -240,10 +233,7 @@ fn show(status: StatusCode, board: &Board) -> Response {
 }
 
 async fn create(State(boards): State<Arc<Boards>>, body: Body) -> Result {
-    let (draft, version) = read_body(body).await?;
-    if version.is_some() {
-        return Err(Error::Invalid("a new config has no version".into()));
-    }
+    let draft = parse(&bytes(body).await?).map_err(Error::Invalid)?;
     let board = boards.create(draft).await?;
     Ok(show(StatusCode::CREATED, &board))
 }
@@ -268,23 +258,6 @@ async fn read(
     Ok(show(StatusCode::OK, &board))
 }
 
-/// Writes `draft` over the board, if it is still at `version`.
-async fn save(boards: &Boards, key: Uuid, version: i32, draft: Draft) -> Result {
-    match boards.replace(key, version, draft).await? {
-        Replaced::Saved(board) => Ok(show(StatusCode::OK, &board)),
-        Replaced::Stale => Err(Error::VersionConflict),
-        Replaced::Missing => Err(Error::NotFound),
-    }
-}
-
-async fn replace(State(boards): State<Arc<Boards>>, Path(key): Path<String>, body: Body) -> Result {
-    let key = key_from(&key)?;
-    let (draft, version) = read_body(body).await?;
-    let version =
-        version.ok_or_else(|| Error::Invalid("send the version you are editing".into()))?;
-    save(&boards, key, version, draft).await
-}
-
 async fn change(State(boards): State<Arc<Boards>>, Path(key): Path<String>, body: Body) -> Result {
     let key = key_from(&key)?;
     let changes: Changes = serde_json::from_slice(&bytes(body).await?)
@@ -301,9 +274,13 @@ async fn change(State(boards): State<Arc<Boards>>, Path(key): Path<String>, body
     if board.version != version {
         return Err(Error::VersionConflict);
     }
-    let (draft, _) = check(merge(board, changes)).map_err(Error::Invalid)?;
+    let draft = check(merge(board, changes)).map_err(Error::Invalid)?;
     // Saving checks the version again, in case of a write in between.
-    save(&boards, key, version, draft).await
+    match boards.replace(key, version, draft).await? {
+        Replaced::Saved(board) => Ok(show(StatusCode::OK, &board)),
+        Replaced::Stale => Err(Error::VersionConflict),
+        Replaced::Missing => Err(Error::NotFound),
+    }
 }
 
 async fn remove(State(boards): State<Arc<Boards>>, Path(key): Path<String>) -> Result {
@@ -332,7 +309,6 @@ pub fn router(boards: Option<Arc<Boards>>) -> Router {
             .route(
                 "/board-configs/{key}",
                 get(read)
-                    .put(replace)
                     .patch(change)
                     .delete(remove)
                     .fallback(wrong_method),

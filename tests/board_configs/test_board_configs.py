@@ -73,11 +73,8 @@ def test_create_read_update_delete(url: str) -> None:
     assert api.get(one).json() == board
     assert board in api.get(url).json()["board_configs"]
 
-    response = api.put(one, json={"name": "Desk", "search_query": SEARCH, "version": 1})
+    response = api.patch(one, json={"name": "Office", "version": 1})
     assert (response.status_code, response.json()["version"]) == (200, 2), response.text
-
-    response = api.patch(one, json={"name": "Office", "version": 2})
-    assert (response.status_code, response.json()["version"]) == (200, 3), response.text
     assert api.get(one).json()["name"] == "Office"
 
     assert api.delete(one).status_code == 204
