@@ -1,0 +1,77 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: src/go/go.mod
+          cache-dependency-path: src/go/go.sum
+      - run: go test ./...
+        working-directory: src/go
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # build.rs needs protoc.
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - run: cargo test --release --locked
+        working-directory: src/rust
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: src/typescript/.nvmrc
+          cache: npm
+          cache-dependency-path: src/typescript/package-lock.json
+      - run: npm ci
+        working-directory: src/typescript
+      - run: npm test
+        working-directory: src/typescript
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --locked pytest
+        working-directory: src/python
+
+  # The same requests against all four servers, which must give the same answers.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: src/go/go.mod
+          cache-dependency-path: src/go/go.sum
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: src/typescript/.nvmrc
+          cache: npm
+          cache-dependency-path: src/typescript/package-lock.json
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - run: uv run --locked --project src/python pytest tests/contract
+
+  # The image that gets deployed.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f src/rust/Dockerfile -t mta-server src
