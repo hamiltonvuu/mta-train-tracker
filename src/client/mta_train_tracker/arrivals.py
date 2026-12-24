@@ -1,6 +1,5 @@
 """Turns the MTA's feeds, which are organised by train, into arrivals by station."""
 
-import logging
 import time
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
@@ -12,11 +11,9 @@ from operator import attrgetter
 from typing import NamedTuple
 from zoneinfo import ZoneInfo
 
-from mta_train_tracker.lines import Borough, Direction, Feed, Line
+from mta_train_tracker.lines import Borough, Direction, Line
 from mta_train_tracker.stations import STOP_BOROUGHS, STOP_NAMES, Station
-from mta_train_tracker.trips import FeedGateway, Trip
-
-logger = logging.getLogger(__name__)
+from mta_train_tracker.trips import Trip
 
 _NEW_YORK = ZoneInfo("America/New_York")
 _STATION_BY_STOP = {stop_id: station for station in Station for stop_id in station.stop_ids}
@@ -105,42 +102,3 @@ def search(
         for e in merge(*found, key=_eta)
         if (routes is None or e.train in routes) and (toward is None or e.toward == toward)
     ]
-
-
-def upcoming(
-    station: Station,
-    *,
-    gateway: FeedGateway,
-    toward: Borough | None = None,
-    lines: Collection[Line] | None = None,
-    within_minutes: float | None = None,
-) -> list[Arrival]:
-    """Ask the gateway directly, without the server. Feeds that fail contribute nothing."""
-    start = time.perf_counter()
-    feeds = set(Feed) if lines is None else {line.feed for line in lines}
-    results = gateway.fetch(feeds) if feeds else []
-    fetched = time.perf_counter()
-    index = build_index(t for r in results for t in r.trips or [])
-    found = search(index, station, toward=toward, lines=lines, within_minutes=within_minutes)
-    end = time.perf_counter()
-
-    for r in results:
-        logger.debug(
-            "feed %s: %.0f KB, fetch %.0fms, parse %.0fms",
-            r.feed.name, r.bytes / 1024, r.fetch_ms, r.parse_ms,
-        )
-        if r.error is not None:
-            logger.warning("feed %s failed: %s", r.feed.name, r.error)
-    logger.info(
-        "%s%s: %d trains in %.0fms (fetch %.0fms, index and filter %.0fms) from %d/%d feeds, %.0f KB",
-        station.label,
-        f" toward {toward}" if toward else "",
-        len(found),
-        (end - start) * 1000,
-        (fetched - start) * 1000,
-        (end - fetched) * 1000,
-        sum(r.trips is not None for r in results),
-        len(results),
-        sum(r.bytes for r in results) / 1024,
-    )
-    return found
