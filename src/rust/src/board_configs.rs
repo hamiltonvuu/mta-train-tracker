@@ -5,7 +5,7 @@ use std::sync::Arc;
 use axum::Router;
 use axum::body::{Body, to_bytes};
 use axum::extract::{Path, State};
-use axum::http::{HeaderMap, StatusCode, header};
+use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{any, get};
 use serde::Deserialize;
@@ -220,16 +220,9 @@ fn key_from(text: &str) -> Result<Uuid> {
     Uuid::parse_str(text).map_err(|_| Error::NotFound)
 }
 
-fn etag(board: &Board) -> String {
-    format!("\"{}\"", board.version)
-}
-
 fn show(status: StatusCode, board: &Board) -> Response {
     let data = serde_json::to_vec(board).expect("a board always encodes");
-    let mut response = json_response(status, data);
-    let tag = etag(board).parse().expect("plain ASCII");
-    response.headers_mut().insert(header::ETAG, tag);
-    response
+    json_response(status, data)
 }
 
 async fn create(State(boards): State<Arc<Boards>>, body: Body) -> Result {
@@ -244,17 +237,8 @@ async fn list(State(boards): State<Arc<Boards>>) -> Result {
     Ok(json_response(StatusCode::OK, data))
 }
 
-async fn read(
-    State(boards): State<Arc<Boards>>,
-    Path(key): Path<String>,
-    headers: HeaderMap,
-) -> Result {
+async fn read(State(boards): State<Arc<Boards>>, Path(key): Path<String>) -> Result {
     let board = boards.get(key_from(&key)?).await?.ok_or(Error::NotFound)?;
-    let tag = etag(&board);
-    let known = headers.get(header::IF_NONE_MATCH);
-    if known.is_some_and(|known| known.as_bytes() == tag.as_bytes()) {
-        return Ok((StatusCode::NOT_MODIFIED, [(header::ETAG, tag)]).into_response());
-    }
     Ok(show(StatusCode::OK, &board))
 }
 
