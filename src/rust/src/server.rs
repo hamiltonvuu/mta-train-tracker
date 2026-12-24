@@ -17,6 +17,7 @@ use serde_json::json;
 use crate::arrivals::{Arrival, Query, search};
 use crate::board_configs;
 use crate::cache::{Cache, Stats, milliseconds};
+use crate::docs;
 use crate::gateways::postgres::Boards;
 use crate::lines::{Borough, Direction, Line};
 use crate::station::Station;
@@ -201,9 +202,10 @@ fn authorized(headers: &HeaderMap, token: &str) -> bool {
     })
 }
 
-/// Refuses requests without the token. /status stays open for health checks.
+/// Refuses requests without the token. /status stays open for health checks, and the docs for browsers.
 async fn require_token(State(token): State<Arc<str>>, request: Request, next: Next) -> Response {
-    if request.uri().path() == "/status" || authorized(request.headers(), &token) {
+    let path = request.uri().path();
+    if path == "/status" || docs::is_docs(path) || authorized(request.headers(), &token) {
         return next.run(request).await;
     }
     fail(StatusCode::UNAUTHORIZED, "missing or wrong bearer token")
@@ -217,7 +219,8 @@ pub fn router(cache: Arc<Cache>, token: Option<String>, boards: Option<Arc<Board
         .route("/status", get(status).fallback(not_found))
         .fallback(not_found)
         .with_state(cache)
-        .merge(board_configs::router(boards));
+        .merge(board_configs::router(boards))
+        .merge(docs::router());
     match token {
         Some(token) => router.layer(middleware::from_fn_with_state(
             Arc::<str>::from(token),

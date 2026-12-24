@@ -10,6 +10,7 @@
 mod arrivals;
 mod board_configs;
 mod cache;
+mod docs;
 mod gateways;
 mod lines;
 mod server;

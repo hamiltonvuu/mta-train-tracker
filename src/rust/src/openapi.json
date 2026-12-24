@@ -1,0 +1,784 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MTA train tracker",
+    "version": "1",
+    "description": "Press Authorize and paste your API token to try the calls."
+  },
+  "security": [
+    {
+      "token": []
+    }
+  ],
+  "paths": {
+    "/status": {
+      "get": {
+        "summary": "The last feed refresh",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Refresh statistics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Still loading, or the database is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search-arrivals": {
+      "post": {
+        "summary": "Upcoming trains at a station",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              },
+              "example": {
+                "station": "QUEENS_PLAZA",
+                "within_minutes": 10
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Arrivals, soonest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Arrivals"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Still loading, or the database is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/board-configs": {
+      "get": {
+        "summary": "Every board config",
+        "responses": {
+          "200": {
+            "description": "All configs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "board_configs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BoardConfig"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Still loading, or the database is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a board config",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBoardConfig"
+              },
+              "example": {
+                "name": "Home",
+                "search_query": {
+                  "slots": [
+                    {
+                      "station": "QUEENSBORO_PLAZA",
+                      "toward": "MANHATTAN",
+                      "lines": [
+                        "N",
+                        "W"
+                      ],
+                      "within_minutes": 45,
+                      "rows": 2
+                    },
+                    {
+                      "station": "QUEENS_PLAZA",
+                      "within_minutes": 45,
+                      "rows": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardConfig"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Still loading, or the database is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/board-configs/{key}": {
+      "parameters": [
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "summary": "One board config",
+        "parameters": [
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The ETag you already have, such as \"1\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The config",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardConfig"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged"
+          },
+          "401": {
+            "description": "Missing or wrong token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No config with that key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Still loading, or the database is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Change some fields",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Changes"
+              },
+              "example": {
+                "version": 1,
+                "name": "Office"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardConfig"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No config with that key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The config changed since that version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Still loading, or the database is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a board config",
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "401": {
+            "description": "Missing or wrong token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No config with that key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Still loading, or the database is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "token": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Search": {
+        "type": "object",
+        "properties": {
+          "station": {
+            "type": "string",
+            "example": "QUEENS_PLAZA"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "N",
+              "S"
+            ]
+          },
+          "toward": {
+            "type": "string",
+            "enum": [
+              "MANHATTAN",
+              "BROOKLYN",
+              "QUEENS",
+              "BRONX",
+              "STATEN_ISLAND"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ONE",
+                "TWO",
+                "THREE",
+                "FOUR",
+                "FIVE",
+                "SIX",
+                "SEVEN",
+                "SHUTTLE_42_ST",
+                "A",
+                "C",
+                "E",
+                "SHUTTLE_ROCKAWAY",
+                "B",
+                "D",
+                "F",
+                "M",
+                "SHUTTLE_FRANKLIN",
+                "G",
+                "J",
+                "Z",
+                "N",
+                "Q",
+                "R",
+                "W",
+                "L",
+                "STATEN_ISLAND"
+              ]
+            }
+          },
+          "within_minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "station"
+        ],
+        "additionalProperties": false
+      },
+      "Slot": {
+        "type": "object",
+        "properties": {
+          "station": {
+            "type": "string",
+            "example": "QUEENS_PLAZA"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "N",
+              "S"
+            ]
+          },
+          "toward": {
+            "type": "string",
+            "enum": [
+              "MANHATTAN",
+              "BROOKLYN",
+              "QUEENS",
+              "BRONX",
+              "STATEN_ISLAND"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ONE",
+                "TWO",
+                "THREE",
+                "FOUR",
+                "FIVE",
+                "SIX",
+                "SEVEN",
+                "SHUTTLE_42_ST",
+                "A",
+                "C",
+                "E",
+                "SHUTTLE_ROCKAWAY",
+                "B",
+                "D",
+                "F",
+                "M",
+                "SHUTTLE_FRANKLIN",
+                "G",
+                "J",
+                "Z",
+                "N",
+                "Q",
+                "R",
+                "W",
+                "L",
+                "STATEN_ISLAND"
+              ]
+            }
+          },
+          "within_minutes": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 180
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 2,
+            "description": "Trains shown at once. All slots together take at most 4."
+          }
+        },
+        "required": [
+          "station"
+        ],
+        "additionalProperties": false
+      },
+      "SearchQuery": {
+        "type": "object",
+        "properties": {
+          "slots": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            }
+          }
+        },
+        "required": [
+          "slots"
+        ],
+        "additionalProperties": false
+      },
+      "NewBoardConfig": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "search_query": {
+            "$ref": "#/components/schemas/SearchQuery"
+          },
+          "search_query_version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "search_query"
+        ],
+        "additionalProperties": false
+      },
+      "Changes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "search_query": {
+            "$ref": "#/components/schemas/SearchQuery"
+          },
+          "search_query_version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "BoardConfig": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "search_query": {
+            "$ref": "#/components/schemas/SearchQuery"
+          },
+          "search_query_version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Arrivals": {
+        "type": "object",
+        "properties": {
+          "arrivals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "train": {
+                  "type": "string"
+                },
+                "toward": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "eta": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "refreshed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "download_ms": {
+            "type": "number"
+          },
+          "parse_ms": {
+            "type": "number"
+          },
+          "index_ms": {
+            "type": "number"
+          },
+          "kilobytes": {
+            "type": "number"
+          },
+          "feeds_ok": {
+            "type": "integer"
+          },
+          "feeds_total": {
+            "type": "integer"
+          },
+          "stations": {
+            "type": "integer"
+          },
+          "arrivals": {
+            "type": "integer"
+          },
+          "next_refresh_in": {
+            "type": "number"
+          },
+          "refresh_seconds": {
+            "type": "number"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}
