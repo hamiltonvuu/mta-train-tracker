@@ -1,6 +1,8 @@
 //! Fetch every MTA feed each 30 seconds and serve arrivals from memory.
 //!
 //!     cargo run --release
+//!
+//! Set API_TOKEN to require `Authorization: Bearer <token>` on everything but /status.
 //!     curl localhost:8902/search-arrivals -d '{"station": "QUEENS_PLAZA", "within_minutes": 10}'
 
 mod arrivals;
@@ -66,6 +68,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let listener = listener.tap_io(|stream| {
         let _ = stream.set_nodelay(true);
     });
-    axum::serve(listener, server::router(cache)).await?;
+    // From the environment, not a flag, so it doesn't show in the process list.
+    let token = std::env::var("API_TOKEN").ok().filter(|t| !t.is_empty());
+    println!("auth: {}", if token.is_some() { "on" } else { "off" });
+    axum::serve(listener, server::router(cache, token)).await?;
     Ok(())
 }

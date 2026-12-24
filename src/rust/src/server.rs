@@ -5,8 +5,9 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use axum::Router;
 use axum::body::{Body, to_bytes};
-use axum::extract::State;
-use axum::http::{StatusCode, header};
+use axum::extract::{Request, State};
+use axum::http::{HeaderMap, StatusCode, header};
+use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use chrono::SecondsFormat;
@@ -177,10 +178,61 @@ async fn not_found() -> Response {
     )
 }
 
-pub fn router(cache: Arc<Cache>) -> Router {
-    Router::new()
+/// Whether the request carries `Authorization: Bearer <token>`.
+fn authorized(headers: &HeaderMap, token: &str) -> bool {
+    let given = headers
+        .get(header::AUTHORIZATION)
+        .and_then(|value| value.as_bytes().strip_prefix(b"Bearer "));
+    // Compare every byte, so the time taken doesn't reveal how much of a guess was right.
+    given.is_some_and(|given| {
+        given.len() == token.len()
+            && given
+                .iter()
+                .zip(token.as_bytes())
+                .fold(0, |diff, (a, b)| diff | (a ^ b))
+                == 0
+    })
+}
+
+/// Refuses requests without the token. /status stays open for health checks.
+async fn require_token(State(token): State<Arc<str>>, request: Request, next: Next) -> Response {
+    if request.uri().path() == "/status" || authorized(request.headers(), &token) {
+        return next.run(request).await;
+    }
+    fail(StatusCode::UNAUTHORIZED, "missing or wrong bearer token")
+}
+
+/// With no token, anyone may call.
+pub fn router(cache: Arc<Cache>, token: Option<String>) -> Router {
+    let router = Router::new()
         .route("/search-arrivals", post(search_arrivals).fallback(use_post))
         .route("/status", get(status).fallback(not_found))
         .fallback(not_found)
-        .with_state(cache)
+        .with_state(cache);
+    match token {
+        Some(token) => router.layer(middleware::from_fn_with_state(
+            Arc::<str>::from(token),
+            require_token,
+        )),
+        None => router,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_the_exact_bearer_token_is_accepted() {
+        let with = |value: &str| {
+            let mut headers = HeaderMap::new();
+            headers.insert(header::AUTHORIZATION, value.parse().unwrap());
+            authorized(&headers, "secret")
+        };
+        assert!(with("Bearer secret"));
+        for wrong in ["Bearer secreT", "Bearer secret2", "Bearer ", "secret", "Basic secret"] {
+            assert!(!with(wrong), "{wrong}");
+        }
+        assert!(!authorized(&HeaderMap::new(), "secret"));
+    }
 }

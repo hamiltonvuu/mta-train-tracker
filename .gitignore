@@ -4,3 +4,4 @@ __pycache__/
 src/rust/target/
 node_modules/
 src/typescript/dist/
+.env.local
