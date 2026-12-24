@@ -18,6 +18,7 @@ import sys
 import tempfile
 import threading
 import time
+from collections.abc import Collection
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -44,26 +45,28 @@ TIMED = {
 }
 
 
-def build(folder: Path) -> dict[str, list[str]]:
-    """Compile Go, Rust and TypeScript, and return the command that starts each server."""
+def build(folder: Path, languages: Collection[str] = tuple(PORTS)) -> dict[str, list[str]]:
+    """Compile what needs it, and return the command that starts each server."""
     cargo = shutil.which("cargo") or str(Path.home() / ".cargo/bin/cargo")
     go_binary = folder / "go-server"
     node_project = SRC / "typescript"
-    if not (node_project / "node_modules").is_dir():
+    if "typescript" in languages and not (node_project / "node_modules").is_dir():
         subprocess.run(["npm", "ci"], cwd=node_project, check=True)
-    builds = [
-        subprocess.Popen(["npm", "run", "--silent", "build"], cwd=node_project),
-        subprocess.Popen(["go", "build", "-o", str(go_binary), "./cmd/server"], cwd=SRC / "go"),
-        subprocess.Popen([cargo, "build", "--release", "--quiet"], cwd=SRC / "rust"),
-    ]
+    steps = {
+        "typescript": (["npm", "run", "--silent", "build"], node_project),
+        "go": (["go", "build", "-o", str(go_binary), "./cmd/server"], SRC / "go"),
+        "rust": ([cargo, "build", "--release", "--quiet"], SRC / "rust"),
+    }
+    builds = [subprocess.Popen(c, cwd=cwd) for name, (c, cwd) in steps.items() if name in languages]
     if any([b.wait() for b in builds]):
         raise SystemExit("build failed")
-    return {
+    commands = {
         "python": [sys.executable, str(PYTHON / "scripts/server.py")],
         "go": [str(go_binary)],
         "rust": [str(SRC / "rust/target/release/mta-server")],
         "typescript": ["node", str(SRC / "typescript/dist/src/main.js")],
     }
+    return {name: command for name, command in commands.items() if name in languages}
 
 
 def save_feeds(folder: Path) -> float:

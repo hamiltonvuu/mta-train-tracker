@@ -240,7 +240,7 @@ async fn create(State(boards): State<Arc<Boards>>, body: Body) -> Result {
 
 async fn list(State(boards): State<Arc<Boards>>) -> Result {
     let all = boards.list().await?;
-    let data = serde_json::to_vec(&json!({ "board_configs": all })).expect("boards encode");
+    let data = serde_json::to_vec(&all).expect("boards encode");
     Ok(json_response(StatusCode::OK, data))
 }
 

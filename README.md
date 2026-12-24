@@ -14,7 +14,7 @@ The train server is written four times with the same API, to compare them.
 | `src/typescript/` | the server in TypeScript (Node) | 8903 |
 | `src/proto/` | the GTFS-realtime models all of them are generated from | |
 | `tests/fixtures/` | a recorded snapshot of the MTA feeds, to run without the MTA | |
-| `tests/contract/` | the API tests every server must pass | |
+| `tests/integrations/` | integration tests of the API every server must pass | |
 | `scripts/` | tools that work across the implementations | |
 | `src/data/` | station tables and fonts | |
 
@@ -43,12 +43,12 @@ uv run --project src/python python scripts/record_fixtures.py   # take a new rec
 ### Checking that they agree
 
 ```sh
-uv run --project src/python pytest tests/contract
+uv run --project src/python pytest tests/integrations
 uv run --project src/python python scripts/compare.py     # check and time them
 ```
 
-Each server gets the hard-coded trains in `tests/contract/feeds.json` and must give the
-responses written in `tests/contract/cases.json`. To add a case, edit those two files.
+Each server gets the hard-coded trains in `tests/integrations/feeds.json` and must give the
+responses written in `tests/integrations/cases.json`. To add a case, edit those two files.
 Error messages may be worded differently; their status code and shape may not.
 
 ### Reading the ports side by side

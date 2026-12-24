@@ -2,7 +2,7 @@
 
     uv run --project src/python python scripts/record_fixtures.py
 
-All three projects can run on it, and tests/contract checks they give these answers.
+All three projects can run on it, and tests/integrations checks they give these answers.
 The expected answers come from the Python code, so read the diff before committing
 a new recording.
 """

@@ -71,7 +71,7 @@ def test_create_read_update_delete(url: str) -> None:
     one = f"{url}/{board['key']}"
 
     assert api.get(one).json() == board
-    assert board in api.get(url).json()["board_configs"]
+    assert board in api.get(url).json()
 
     response = api.patch(one, json={"name": "Office", "version": 1})
     assert (response.status_code, response.json()["version"]) == (200, 2), response.text

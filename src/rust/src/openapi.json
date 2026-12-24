@@ -109,14 +109,9 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "board_configs": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/BoardConfig"
-                      }
-                    }
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BoardConfig"
                   }
                 }
               }
@@ -246,17 +241,6 @@
       ],
       "get": {
         "summary": "One board config",
-        "parameters": [
-          {
-            "name": "If-None-Match",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "The ETag you already have, such as \"1\""
-          }
-        ],
         "responses": {
           "200": {
             "description": "The config",
@@ -267,9 +251,6 @@
                 }
               }
             }
-          },
-          "304": {
-            "description": "Unchanged"
           },
           "401": {
             "description": "Missing or wrong token",

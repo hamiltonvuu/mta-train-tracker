@@ -8,40 +8,25 @@ on:
 permissions:
   contents: read
 
-jobs:
-  go:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: src/go/go.mod
-          cache-dependency-path: src/go/go.sum
-      - run: go test ./...
-        working-directory: src/go
+env:
+  # These jobs check behaviour, not speed, so skip the slow optimisation across crates.
+  CARGO_PROFILE_RELEASE_LTO: "false"
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
 
+jobs:
+  # CI covers the Rust server, the one that is deployed. The other ports are tested locally.
   rust:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       # build.rs needs protoc.
       - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src/rust
+          shared-key: release
       - run: cargo test --release --locked
         working-directory: src/rust
-
-  typescript:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: src/typescript/.nvmrc
-          cache: npm
-          cache-dependency-path: src/typescript/package-lock.json
-      - run: npm ci
-        working-directory: src/typescript
-      - run: npm test
-        working-directory: src/typescript
 
   python:
     runs-on: ubuntu-latest
@@ -51,23 +36,20 @@ jobs:
       - run: uv run --locked pytest
         working-directory: src/python
 
-  # The same requests against all four servers, which must give the same answers.
-  contract:
+  # HTTP requests against the running server.
+  integrations:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: src/go/go.mod
-          cache-dependency-path: src/go/go.sum
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: src/typescript/.nvmrc
-          cache: npm
-          cache-dependency-path: src/typescript/package-lock.json
       - uses: astral-sh/setup-uv@v10.4.2
       - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
-      - run: uv run --locked --project src/python pytest tests/contract
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src/rust
+          shared-key: release
+      - run: uv run --locked --project src/python pytest tests/integrations
+        env:
+          BACKENDS: rust
 
   # Saved board configs, against a throwaway Postgres.
   board-configs:
@@ -85,6 +67,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
       - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src/rust
+          shared-key: release
       - run: uv run --locked --project src/python pytest tests/board_configs
         env:
           TEST_DATABASE_URL: postgres://postgres:dev@localhost:5432/postgres
@@ -94,4 +80,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: docker build -f src/rust/Dockerfile -t mta-server src
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: src
+          file: src/rust/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

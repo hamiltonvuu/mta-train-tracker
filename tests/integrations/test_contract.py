@@ -1,12 +1,14 @@
-"""One test suite, run against the Python, Go, Rust and TypeScript servers.
+"""Integration tests: one suite, run over HTTP against the Python, Go, Rust and TypeScript servers.
 
-    uv run --project src/python pytest tests/contract
+    uv run --project src/python pytest tests/integrations
+    BACKENDS=rust uv run --project src/python pytest tests/integrations    # just one
 
 Each server is started on the hard-coded trains in feeds.json, and must give the
 responses written in cases.json. Nothing here talks to the MTA.
 """
 
 import json
+import os
 import re
 import socket
 import subprocess
@@ -33,7 +35,7 @@ from compare import build  # noqa: E402
 FEEDS = json.loads((HERE / "feeds.json").read_text())["feeds"]
 CASES = json.loads((HERE / "cases.json").read_text())
 NEW_YORK = ZoneInfo("America/New_York")
-LANGUAGES = ["python", "go", "rust", "typescript"]
+LANGUAGES = os.environ.get("BACKENDS", "python,go,rust,typescript").split(",")
 
 
 def encode(trips: list[dict], start: int) -> bytes:
@@ -124,7 +126,7 @@ class Backend:
 
 @pytest.fixture(scope="session")
 def commands(tmp_path_factory: pytest.TempPathFactory) -> dict[str, list[str]]:
-    return build(tmp_path_factory.mktemp("build"))
+    return build(tmp_path_factory.mktemp("build"), LANGUAGES)
 
 
 @pytest.fixture(scope="module", params=LANGUAGES)
@@ -265,5 +267,5 @@ def test_recorded_snapshot_is_the_same_everywhere(replaying: tuple) -> None:
     _, backends = replaying
     for name in Station.__members__:
         answers = {b: backends[b].search({"station": name}).json() for b in LANGUAGES}
-        assert all(answer == answers["python"] for answer in answers.values()), name
+        assert all(answer == answers[LANGUAGES[0]] for answer in answers.values()), name
     assert len({backend.status()["arrivals"] for backend in backends.values()}) == 1
