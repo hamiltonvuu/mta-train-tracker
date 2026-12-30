@@ -182,7 +182,9 @@ def _row(
 # One letter per LED in the drawings below; "." is off.
 _PALETTE: dict[str, Color] = {
     "y": (255, 200, 0), "c": (170, 175, 185), "b": (60, 130, 255), "w": WHITE,
-    "r": (230, 30, 30), "d": (130, 10, 10), "s": (255, 180, 130), "k": (20, 20, 20),
+    # The skiers' snow, hats, scarves, skin and skis.
+    "i": (120, 190, 255), "B": (0, 110, 255), "C": (0, 220, 255), "p": (255, 40, 150),
+    "m": (255, 150, 220), "s": (255, 190, 130), "Y": (255, 220, 0),
 }
 _CLOUD_ROWS = ["....ccc....", "..ccccccc..", ".ccccccccc.", "ccccccccccc", ".ccccccccc."]
 ICONS: dict[str, list[str]] = {
@@ -202,44 +204,28 @@ ICONS: dict[str, list[str]] = {
 }
 
 
-EMOJIS: dict[str, list[str]] = {  # 15x15
-    "present": [
-        "...yyy...yyy...",
-        "..y...y.y...y..",
-        "..y...yyy...y..",
-        "...yyyyyyyyy...",
-        ".rrrrryyyrrrrr.",
-        ".rrrrryyyrrrrr.",
-        ".rrrrryyyrrrrr.",
-        ".dddddyyyddddd.",
-        "..rrrryyyrrrr..",
-        "..rrrryyyrrrr..",
-        "..rrrryyyrrrr..",
-        "..rrrryyyrrrr..",
-        "..rrrryyyrrrr..",
-        "..rrrryyyrrrr..",
-        "..rrrryyyrrrr..",
-    ],
-    "santa": [
-        ".....rrrrr.....",
-        "....rrrrrrrr...",
-        "...rrrrrrrrrr..",
-        "..rrrrrrrrr.ww.",
-        "..rrrrrrrrr.ww.",
-        ".wwwwwwwwwwwww.",
-        ".wwwwwwwwwwwww.",
-        "..wsssssssssw..",
-        "..wsskssskssw..",
-        "..wssssrssssw..",
-        ".wwwswwwwwswww.",
-        ".wwwwwrrrwwwww.",
-        "..wwwwwwwwwww..",
-        "...wwwwwwwww...",
-        ".....wwwww.....",
-    ],
-}
-# Two per month, by month number. Months left out show none.
-MONTH_EMOJIS: dict[int, tuple[str, str]] = {12: ("present", "santa")}
+# A boy and a girl on skis, all year round. 32x19.
+SKIERS = [
+    "........BBB.....................",
+    ".......CCCCC..................w.",
+    "........sss....w.........Y......",
+    "..CC....sss.............ppp.....",
+    ".C..CCCCC..............mmmmm....",
+    "........B.............YYsss.....",
+    ".......BBBB..........YY.sss.....",
+    "......B.B..B.....mm..Y..m.......",
+    ".....w..B.......m..mmmmmm.......",
+    "....w..B.B.............pppp.....",
+    "...w..B..B............p.p..p....",
+    "iiiiYYYY.B...........w..p.......",
+    "....iiiiYYYY..Y.....w..ppp......",
+    "........iiiiYY.....w..ppppp.....",
+    "............iiii..YY..p..p......",
+    "................iiiiYYYY.p......",
+    "....................iiiiYYYY..Y.",
+    "........................iiiiYY..",
+    "............................iiii",
+]
 
 
 def _small_line(draw: ImageDraw.ImageDraw, middle: int, y: int, text: str) -> None:
@@ -266,9 +252,7 @@ def _side(
     _centered(image, middle, 2 * 5, f"{now.hour % 12 or 12}:{now:%M}", _MEDIUM, WHITE)
     _small_line(draw, middle, 13, f"{now:%a} {now.month}/{now.day}")
 
-    emojis = MONTH_EMOJIS.get(now.month, ())
-    for emoji, emoji_x in zip(emojis, (middle // 2 - 16, middle // 2 + 1)):
-        _drawing(image, emoji_x, 23, EMOJIS[emoji])
+    _drawing(image, x, 20, SKIERS)
 
     if weather is None:
         return
