@@ -41,7 +41,7 @@ from debug_page import serve as serve_debug_page
 
 PAGE_SECONDS = 5  # how long each pair of trains stays up
 SCROLL_AFTER = 1.0  # seconds a long name rests before it scrolls
-SCROLL_SPEED = 26  # LEDs per second, the same for every name; the longest just fits in a page
+SCROLL_SPEED = 26  # LEDs per second, the same for every name; all but the very longest fit in a page
 REFRESH_SECONDS = 30
 RETRY_SECONDS = 3  # while the server is down or still loading
 AFTER_SERVER_SECONDS = 2  # ask this long after the server starts refreshing, so answers are fresh
@@ -50,7 +50,7 @@ WEATHER_SECONDS = 600
 WEATHER_MAX_AGE = timedelta(hours=1)  # hide it rather than show old weather
 # Size -> layout and page port. The bare emulator is on the next port up.
 SIZES: dict[str, tuple[Layout, int]] = {"96x64": (NARROW, 8888), "128x64": (WIDE, 8890)}
-WINDOW_MINUTES = 45
+MAX_MINUTES = 180  # the server refuses to look further ahead
 # The servers, for the debug page to compare.
 BACKENDS = {
     "python": "http://127.0.0.1:8900",
@@ -76,9 +76,9 @@ class Section:
     stats: QueryStats | None = None
     queried_at: datetime | None = None
 
-    def refresh(self, client: TrainClient) -> None:
+    def refresh(self, client: TrainClient, minutes: int) -> None:
         self.trains, self.stats = client.arrivals(
-            self.station, toward=self.toward, lines=self.lines, within_minutes=WINDOW_MINUTES
+            self.station, toward=self.toward, lines=self.lines, within_minutes=minutes
         )
         self.queried_at = datetime.now(NEW_YORK)
 
@@ -125,8 +125,9 @@ SECTIONS = [
 class Refresher:
     """Asks the server in the background, so a slow answer never freezes the sign."""
 
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, minutes: int) -> None:
         self.client = TrainClient(url)
+        self.minutes = minutes  # how far ahead to ask for trains
         self.backend = next((name for name, u in BACKENDS.items() if u == url), "server")
         self.others = {name: TrainClient(u, log_level=logging.NOTSET) for name, u in BACKENDS.items() if u != url}
         self.compared: dict[str, tuple[dict, list[tuple[int, QueryStats]]]] = {}
@@ -137,7 +138,7 @@ class Refresher:
 
     def refresh(self) -> None:
         for section in SECTIONS:
-            section.refresh(self.client)
+            section.refresh(self.client, self.minutes)
         self.server = self.client.status()
         self.loaded = True
         self.compare()
@@ -151,7 +152,7 @@ class Refresher:
                 calls = []
                 for s in SECTIONS:
                     trains, stats = client.arrivals(
-                        s.station, toward=s.toward, lines=s.lines, within_minutes=WINDOW_MINUTES
+                        s.station, toward=s.toward, lines=s.lines, within_minutes=self.minutes
                     )
                     calls.append((len(trains), stats))
             except requests.RequestException:
@@ -417,10 +418,18 @@ def preview(path: str, layout: Layout, report: WeatherReport) -> None:
     print("saved", path)
 
 
+def minutes_ahead(text: str) -> int:
+    minutes = int(text)
+    if not 1 <= minutes <= MAX_MINUTES:
+        raise argparse.ArgumentTypeError(f"must be from 1 to {MAX_MINUTES}")
+    return minutes
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--size", choices=SIZES, default="96x64")
     p.add_argument("--server", default="http://127.0.0.1:8900", help="where scripts/server.py is")
+    p.add_argument("--minutes", type=minutes_ahead, default=30, help="show trains due this soon (default: 30)")
     p.add_argument("--demo", action="store_true", help="made-up trains, no network")
     p.add_argument("--preview", metavar="PNG", help="save all pages, enlarged, and exit")
     p.add_argument("--bench", action="store_true", help="draw as fast as possible for 5s and exit")
@@ -437,7 +446,7 @@ def main() -> None:
     logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s: %(message)s", level=logging.INFO)
 
     layout, port = SIZES[args.size]
-    refresher = Refresher(args.server.rstrip('/'))
+    refresher = Refresher(args.server.rstrip('/'), args.minutes)
     report = WeatherReport()
     if args.demo or args.bench:
         load_demo(report)

@@ -55,15 +55,21 @@ Take them from the source of the version in `uv.lock`:
 url=$(grep -oE 'https://[^"]*/pillow-[0-9.]+\.tar\.gz' uv.lock | head -1)
 mkdir -p ~/pillow-headers && curl -fsSL "$url" | tar -xz -C ~/pillow-headers --strip-components=1
 CFLAGS="-I$HOME/pillow-headers/src/libImaging" uv sync --extra panel
-sudo .venv/bin/python sign.py --size 128x64 --server http://<server>:8902 \
-  --rows 32 --cols 64 --chain 4 --mapper U-mapper
+sudo --preserve-env=API_TOKEN .venv/bin/python sign.py --size 128x64 --server http://<server>:8902 \
+  --rows 32 --cols 64 --chain 4 --mapper "Remap:128,64|0,0s|64,0s|64,32n|0,32n" --slowdown 4
 ```
 
-With `U-mapper` the chain runs across one row of panels and back across the other,
-so the second row is mounted upside down.
+`Remap` lists the panels in cable order from the Bonnet. Each entry is that panel's top-left
+corner in the picture, then `n` for upright or `s` for upside down. Seen from the front, this
+sign's cable starts top left, goes right, then down and back left, and the top two panels are
+mounted upside down.
+
+For the other common wiring, where the second row is upside down, use `--mapper U-mapper`.
 
 While the library is installed the emulator is not used. `uv sync` (without `--extra panel`)
 removes it again.
+
+The sign shows trains due in the next 30 minutes; change that with `--minutes` (1 to 180).
 
 ## Keeping it up to date
 

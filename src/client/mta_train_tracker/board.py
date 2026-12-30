@@ -23,20 +23,34 @@ ROW_TOPS = (1, 17, 34, 50)
 DIVIDER_Y = 31  # two rows tall, so it sits exactly in the middle
 RING_CUT = 3  # how much of each corner the octagon loses
 
+_FONTS = Path(__file__).resolve().parents[1] / "fonts"
+
+
+def _load(name: str) -> ImageFont.ImageFont:
+    with (_FONTS / f"{name}.bdf").open("rb") as f:
+        return BdfFontFile.BdfFontFile(f).to_imagefont()
+
+
+_FONT = _load("5x8")
+_MEDIUM = _load("6x10")
+_SMALL = _load("4x6")
+_BOLD = _load("helvB10")  # proportional, so it is measured in LEDs, not letters
+
 
 @dataclass(frozen=True)
 class Layout:
     width: int
     text_x: int  # where destinations start
     minutes_end: int  # the minutes are right-aligned to this column
-    name_chars: int
+    font: ImageFont.ImageFont  # for destinations, minutes and the empty text
+    text_dy: int  # where the text goes, from the bullet's top, to centre the capitals
+    name_chars: int | None = None  # cut names to whole letters, at most this many (5x8 only)
     side_x: int | None = None  # where the time, date and weather column starts
 
 
-NARROW = Layout(width=96, text_x=16, minutes_end=90, name_chars=11)  # last 6 columns left empty
-WIDE = Layout(width=128, text_x=15, minutes_end=91, name_chars=12, side_x=94)
-
-_FONTS = Path(__file__).resolve().parents[1] / "fonts"
+# The last 6 columns are left empty.
+NARROW = Layout(width=96, text_x=16, minutes_end=90, font=_FONT, text_dy=3, name_chars=11)
+WIDE = Layout(width=128, text_x=16, minutes_end=92, font=_BOLD, text_dy=-1, side_x=94)
 
 WHITE, GREY, DIM, AMBER = (255, 255, 255), (110, 110, 110), (60, 60, 60), (255, 170, 0)
 SOON = (255, 130, 0)  # orange: brighter on LEDs than red
@@ -57,22 +71,22 @@ _COLORS: dict[str, Color] = {
 _SHUTTLES = {"GS": "S", "FS": "S", "H": "S"}
 
 
-def _load(name: str) -> ImageFont.ImageFont:
-    with (_FONTS / f"{name}.bdf").open("rb") as f:
-        return BdfFontFile.BdfFontFile(f).to_imagefont()
+def _width(text: str, font: ImageFont.ImageFont) -> int:
+    """LEDs from the start of `text` to where the next letter would go."""
+    return int(font.getlength(text))
 
 
-_FONT = _load("5x8")
-_FONT_W = 5
-_MEDIUM = _load("6x10")
-_SMALL = _load("4x6")
-
-
-def _name(image: Image.Image, x: int, y: int, name: str, chars: int, scroll: int) -> None:
-    """Draw a name in a window `chars` wide. Longer names slide left by `scroll` LEDs, up to their end."""
-    window = Image.new("1", (chars * _FONT_W - 1, 8))
-    overflow = max(0, len(name) * _FONT_W - 1 - window.width)
-    ImageDraw.Draw(window).text((-min(scroll, overflow), 0), name, font=_FONT, fill=1)
+def _name(
+    image: Image.Image, x: int, y: int, name: str, width: int, layout: Layout, scroll: int
+) -> None:
+    """Draw a name in a window `width` LEDs wide. Longer names slide left by `scroll` LEDs, up to their end."""
+    height = int(layout.font.getbbox("M")[3])  # the whole letter cell, descenders included
+    window = Image.new("1", (width, height))
+    # A letter's last column is usually blank, but a few in the bold font (a, k, r) light it.
+    lit = layout.font.getmask(name, "1").getbbox()
+    end = max(_width(name, layout.font) - 1, lit[2] if lit else 0)
+    overflow = max(0, end - width)
+    ImageDraw.Draw(window).text((-min(scroll, overflow), 0), name, font=layout.font, fill=1)
     image.paste(WHITE, (x, y), window)
 
 
@@ -131,7 +145,8 @@ def render(
         tops = ROW_TOPS[i * ROWS_PER_SECTION :]
         due = [a for a in arrivals if a.eta >= now]
         if not due:
-            draw.text((layout.text_x, tops[0] + 11), empty, font=_FONT, fill=GREY)
+            # Halfway down the two rows.
+            draw.text((layout.text_x, tops[0] + layout.text_dy + 8), empty, font=layout.font, fill=GREY)
             continue
         pages = -(-len(due) // ROWS_PER_SECTION)
         first = page % pages * ROWS_PER_SECTION
@@ -154,10 +169,14 @@ def _row(
     _bullet(image, MARGIN, y, arrival.train)
     minutes = int((arrival.eta - now).total_seconds() // 60)
     when = "now" if minutes == 0 else f"{minutes}m"
-    when_x = layout.minutes_end - len(when) * _FONT_W
-    room = min(layout.name_chars, (when_x - layout.text_x - 1) // _FONT_W)
-    _name(image, layout.text_x, y + 3, arrival.toward or arrival.destination, room, scroll)
-    draw.text((when_x, y + 3), when, font=_FONT, fill=SOON if minutes <= SOON_MINUTES else WHITE)
+    when_x = layout.minutes_end - _width(when, layout.font)
+    room = when_x - layout.text_x - 2  # leaves 2 blank LEDs before the minutes
+    if layout.name_chars is not None:
+        letter = _width("M", layout.font)
+        room = min(layout.name_chars, (room + 1) // letter) * letter - 1
+    text_y = y + layout.text_dy
+    _name(image, layout.text_x, text_y, arrival.toward or arrival.destination, room, layout, scroll)
+    draw.text((when_x, text_y), when, font=layout.font, fill=SOON if minutes <= SOON_MINUTES else WHITE)
 
 
 # One letter per LED in the drawings below; "." is off.
