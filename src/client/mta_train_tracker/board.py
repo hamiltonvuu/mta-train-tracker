@@ -54,7 +54,7 @@ WIDE = Layout(width=128, text_x=16, minutes_end=92, font=_BOLD, text_dy=-1, side
 
 WHITE, GREY, DIM, AMBER = (255, 255, 255), (110, 110, 110), (60, 60, 60), (255, 170, 0)
 SOON = (255, 130, 0)  # orange: brighter on LEDs than red
-SOON_MINUTES = 6  # times this close are drawn in SOON
+SOON_MINUTES = 8  # times this close are drawn in SOON
 Color = tuple[int, int, int]
 
 _COLORS: dict[str, Color] = {
